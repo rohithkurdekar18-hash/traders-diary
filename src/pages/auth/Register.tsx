@@ -35,8 +35,10 @@ export const Register: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-screen flex items-center justify-center bg-[#101827] px-4">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen w-screen flex items-center justify-center bg-gradient-to-br from-[#070d1c] via-[#0c1527] to-[#1f1107] relative overflow-hidden px-4">
+      <div className="pointer-events-none absolute -top-40 -left-40 w-96 h-96 bg-blue-600/25 rounded-full blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl" />
+      <div className="w-full max-w-md space-y-6 relative z-10">
         <div className="text-center space-y-2">
           <div className="inline-flex h-12 w-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 items-center justify-center shadow-lg shadow-blue-500/20 mb-2">
             <TrendingUp className="h-6 w-6 text-white" />

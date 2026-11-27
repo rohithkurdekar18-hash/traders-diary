@@ -110,7 +110,10 @@ export const OnboardingWizard: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen w-screen bg-[#101827] flex flex-col justify-between p-6 max-w-4xl mx-auto">
+    <div className="min-h-screen w-screen bg-gradient-to-br from-[#070d1c] via-[#0c1527] to-[#1f1107] relative overflow-x-hidden flex flex-col justify-between p-6 max-w-4xl mx-auto">
+      <div className="pointer-events-none fixed -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl z-0" />
+      <div className="pointer-events-none fixed -bottom-40 -right-40 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl z-0" />
+      <div className="relative z-10 w-full flex flex-col justify-between min-h-full">
       {/* Top Header */}
       <div className="py-6 border-b border-slate-800">
         <h1 className="text-2xl font-bold text-white tracking-tight">TRADER'S DIARY ONBOARDING</h1>
@@ -398,6 +401,7 @@ export const OnboardingWizard: React.FC = () => {
             Complete & Launch Diary <CheckCircle2 className="h-4 w-4 ml-1.5" />
           </Button>
         )}
+      </div>
       </div>
     </div>
   );
