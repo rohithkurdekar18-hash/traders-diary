@@ -9,16 +9,16 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, glow = 'none', children, ...props }, ref) => {
     const glowStyles = {
       none: '',
-      primary: 'border-primary/40 shadow-lg shadow-blue-500/5',
-      profit: 'border-profit/40 shadow-lg shadow-green-500/5',
-      loss: 'border-loss/40 shadow-lg shadow-red-500/5',
+      primary: 'border-blue-400 shadow-md shadow-blue-500/10',
+      profit: 'border-emerald-400 shadow-md shadow-emerald-500/10',
+      loss: 'border-red-400 shadow-md shadow-red-500/10',
     };
 
     return (
       <div
         ref={ref}
         className={cn(
-          'bg-slate-900/90 border border-slate-800 rounded-xl p-5 backdrop-blur-md transition-all duration-200',
+          'bg-white/90 border border-slate-200/90 rounded-2xl p-5 shadow-sm backdrop-blur-sm transition-all duration-200 text-slate-800',
           glowStyles[glow],
           className
         )}
@@ -32,19 +32,19 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
 Card.displayName = 'Card';
 
 export const CardHeader = ({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex flex-col space-y-1.5 pb-4 border-b border-slate-800/80 mb-4', className)} {...props}>
+  <div className={cn('flex flex-col space-y-1 pb-3 border-b border-slate-100 mb-3', className)} {...props}>
     {children}
   </div>
 );
 
 export const CardTitle = ({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
-  <h3 className={cn('text-base font-semibold text-slate-100 tracking-tight flex items-center gap-2', className)} {...props}>
+  <h3 className={cn('text-base font-bold text-slate-900 tracking-tight flex items-center gap-2', className)} {...props}>
     {children}
   </h3>
 );
 
 export const CardDescription = ({ className, children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
-  <p className={cn('text-xs text-slate-400', className)} {...props}>
+  <p className={cn('text-xs text-slate-500', className)} {...props}>
     {children}
   </p>
 );
