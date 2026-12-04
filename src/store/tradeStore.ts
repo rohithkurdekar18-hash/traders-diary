@@ -2,7 +2,8 @@ import { create } from 'zustand';
 import { Trade, TradeStrategy } from '../types/database.types';
 import { MarketType, TradeDirection, TradeStatus, PortfolioKpis } from '../types/calculations.types';
 import { calculateTradePnl, calculatePortfolioKpis } from '../lib/calculations/financialEngine';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { getMarketCurrency, isIndianMarket } from '../lib/utils';
+import { scheduleExcelSync, STORAGE_KEYS } from '../lib/excelDb';
 import { useAuthStore } from './authStore';
 
 export interface TradeFilterState {
@@ -42,8 +43,6 @@ interface TradeStoreState {
   getPortfolioKpis: (initialBalance?: number) => PortfolioKpis;
 }
 
-const LOCAL_STORAGE_TRADES_KEY = 'traders_diary_trades';
-const LOCAL_STORAGE_STRATEGIES_KEY = 'traders_diary_strategies';
 
 const DEFAULT_STRATEGIES: TradeStrategy[] = [
   {
@@ -326,21 +325,7 @@ export const useTradeStore = create<TradeStoreState>((set, get) => ({
       return;
     }
 
-    if (isSupabaseConfigured) {
-      const { data, error } = await supabase
-        .from('trades')
-        .select('*')
-        .eq('user_id', user.id)
-        .order('entry_date', { ascending: false });
-
-      if (!error && data) {
-        set({ trades: data, isLoading: false });
-        return;
-      }
-    }
-
-    // Local storage fallback
-    const saved = localStorage.getItem(LOCAL_STORAGE_TRADES_KEY);
+    const saved = localStorage.getItem(STORAGE_KEYS.TRADES);
     let trades: Trade[] = SEED_TRADES;
     if (saved) {
       try {
@@ -349,26 +334,15 @@ export const useTradeStore = create<TradeStoreState>((set, get) => ({
         trades = SEED_TRADES;
       }
     } else {
-      localStorage.setItem(LOCAL_STORAGE_TRADES_KEY, JSON.stringify(SEED_TRADES));
+      localStorage.setItem(STORAGE_KEYS.TRADES, JSON.stringify(SEED_TRADES));
+      scheduleExcelSync();
     }
 
     set({ trades, isLoading: false });
   },
 
   fetchStrategies: async () => {
-    const user = useAuthStore.getState().user;
-    if (isSupabaseConfigured && user) {
-      const { data } = await supabase
-        .from('strategies')
-        .select('*')
-        .eq('user_id', user.id);
-      if (data) {
-        set({ strategies: data });
-        return;
-      }
-    }
-
-    const saved = localStorage.getItem(LOCAL_STORAGE_STRATEGIES_KEY);
+    const saved = localStorage.getItem(STORAGE_KEYS.STRATEGIES);
     let strategies = DEFAULT_STRATEGIES;
     if (saved) {
       try {
@@ -377,7 +351,8 @@ export const useTradeStore = create<TradeStoreState>((set, get) => ({
         strategies = DEFAULT_STRATEGIES;
       }
     } else {
-      localStorage.setItem(LOCAL_STORAGE_STRATEGIES_KEY, JSON.stringify(DEFAULT_STRATEGIES));
+      localStorage.setItem(STORAGE_KEYS.STRATEGIES, JSON.stringify(DEFAULT_STRATEGIES));
+      scheduleExcelSync();
     }
     set({ strategies });
   },
@@ -400,20 +375,32 @@ export const useTradeStore = create<TradeStoreState>((set, get) => ({
       otherCharges: tradeData.other_charges || 0,
     });
 
+    const market = tradeData.market || 'stocks';
+    const currency = tradeData.market_metadata?.currency || getMarketCurrency(market);
+    const defaultExchange = isIndianMarket(market)
+      ? market === 'indian_commodities'
+        ? 'MCX'
+        : 'NSE'
+      : market === 'crypto'
+      ? 'Binance'
+      : market === 'forex'
+      ? 'FX'
+      : 'NASDAQ';
+
     const newTrade: Trade = {
       id: 'tr_' + Date.now(),
       user_id: userId,
       account_id: tradeData.account_id || 'acc_ibkr_01',
       trade_number: get().trades.length + 101,
       symbol: (tradeData.symbol || '').toUpperCase().trim(),
-      market: tradeData.market || 'stocks',
-      exchange: tradeData.exchange || 'NYSE',
+      market,
+      exchange: tradeData.exchange || defaultExchange,
       trading_style: tradeData.trading_style || 'intraday',
       direction: tradeData.direction || 'long',
       strategy_id: tradeData.strategy_id,
       setup: tradeData.setup || '',
       market_condition: tradeData.market_condition,
-      status: tradeData.status || (tradeData.exit_price ? 'closed' : 'open'),
+      status: tradeData.status || (tradeData.exit_price !== undefined && tradeData.exit_price !== null ? 'closed' : 'open'),
       entry_date: tradeData.entry_date || new Date().toISOString(),
       exit_date: tradeData.exit_date,
       entry_price: tradeData.entry_price || 0,
@@ -433,7 +420,10 @@ export const useTradeStore = create<TradeStoreState>((set, get) => ({
       other_charges: tradeData.other_charges || 0,
       net_pnl: calc.netPnl,
       pnl_percentage: calc.pnlPercentage,
-      market_metadata: tradeData.market_metadata || {},
+      market_metadata: {
+        ...(tradeData.market_metadata || {}),
+        currency,
+      },
       notes: tradeData.notes || '',
       mistakes: tradeData.mistakes || [],
       lessons_learned: tradeData.lessons_learned || '',
@@ -443,21 +433,10 @@ export const useTradeStore = create<TradeStoreState>((set, get) => ({
       updated_at: new Date().toISOString(),
     };
 
-    if (isSupabaseConfigured && user) {
-      const { data, error } = await supabase
-        .from('trades')
-        .insert([newTrade])
-        .select()
-        .single();
-      if (!error && data) {
-        set((state) => ({ trades: [data, ...state.trades] }));
-        return data;
-      }
-    }
-
     const updated = [newTrade, ...get().trades];
-    localStorage.setItem(LOCAL_STORAGE_TRADES_KEY, JSON.stringify(updated));
+    localStorage.setItem(STORAGE_KEYS.TRADES, JSON.stringify(updated));
     set({ trades: updated });
+    scheduleExcelSync();
     return newTrade;
   },
 
@@ -495,22 +474,17 @@ export const useTradeStore = create<TradeStoreState>((set, get) => ({
       updated_at: new Date().toISOString(),
     };
 
-    if (isSupabaseConfigured) {
-      await supabase.from('trades').update(updatedTrade).eq('id', id);
-    }
-
     const newTrades = get().trades.map((t) => (t.id === id ? updatedTrade : t));
-    localStorage.setItem(LOCAL_STORAGE_TRADES_KEY, JSON.stringify(newTrades));
+    localStorage.setItem(STORAGE_KEYS.TRADES, JSON.stringify(newTrades));
     set({ trades: newTrades });
+    scheduleExcelSync();
   },
 
   deleteTrade: async (id) => {
-    if (isSupabaseConfigured) {
-      await supabase.from('trades').delete().eq('id', id);
-    }
     const newTrades = get().trades.filter((t) => t.id !== id);
-    localStorage.setItem(LOCAL_STORAGE_TRADES_KEY, JSON.stringify(newTrades));
+    localStorage.setItem(STORAGE_KEYS.TRADES, JSON.stringify(newTrades));
     set({ trades: newTrades });
+    scheduleExcelSync();
   },
 
   duplicateTrade: async (id) => {
@@ -545,27 +519,18 @@ export const useTradeStore = create<TradeStoreState>((set, get) => ({
       updated_at: new Date().toISOString(),
     };
 
-    if (isSupabaseConfigured && user) {
-      const { data: created } = await supabase.from('strategies').insert([newStrat]).select().single();
-      if (created) {
-        set((state) => ({ strategies: [...state.strategies, created] }));
-        return created;
-      }
-    }
-
     const updated = [...get().strategies, newStrat];
-    localStorage.setItem(LOCAL_STORAGE_STRATEGIES_KEY, JSON.stringify(updated));
+    localStorage.setItem(STORAGE_KEYS.STRATEGIES, JSON.stringify(updated));
     set({ strategies: updated });
+    scheduleExcelSync();
     return newStrat;
   },
 
   deleteStrategy: async (id) => {
-    if (isSupabaseConfigured) {
-      await supabase.from('strategies').delete().eq('id', id);
-    }
     const updated = get().strategies.filter((s) => s.id !== id);
-    localStorage.setItem(LOCAL_STORAGE_STRATEGIES_KEY, JSON.stringify(updated));
+    localStorage.setItem(STORAGE_KEYS.STRATEGIES, JSON.stringify(updated));
     set({ strategies: updated });
+    scheduleExcelSync();
   },
 
   getFilteredTrades: () => {

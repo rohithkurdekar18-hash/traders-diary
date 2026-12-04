@@ -35,8 +35,27 @@ body {
               radial-gradient(circle at 15% 85%, rgba(191, 219, 254, 0.7) 0%, transparent 45%),
               linear-gradient(135deg, #e0f2fe 0%, #f0f7ff 50%, #fff7ed 100%);
   background-attachment: fixed;
-  min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* Custom scrollbars */

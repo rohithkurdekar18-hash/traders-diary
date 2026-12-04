@@ -14,9 +14,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary: 'bg-primary text-white hover:bg-blue-600 shadow-sm shadow-blue-500/20',
-      secondary: 'bg-slate-800 text-slate-100 hover:bg-slate-700 border border-slate-700/60',
-      outline: 'border border-slate-700 bg-transparent text-slate-200 hover:bg-slate-800/80 hover:text-white',
-      ghost: 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50',
+      secondary: 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200',
+      outline: 'border border-slate-300 bg-white/90 text-slate-700 hover:bg-slate-50 hover:text-slate-900 shadow-sm',
+      ghost: 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80',
       danger: 'bg-loss text-white hover:bg-red-700 shadow-sm shadow-red-500/20',
       profit: 'bg-profit text-white hover:bg-green-700 shadow-sm shadow-green-500/20',
     };

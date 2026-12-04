@@ -48,15 +48,15 @@ export const GoalsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
             Discipline Goals & 30-Day Challenges
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Build unshakeable trading habits, maintain streak consistency, and eliminate impulse mistakes
           </p>
         </div>
 
-        <Button variant="primary" size="sm" onClick={() => setIsModalOpen(true)} className="text-xs font-semibold">
+        <Button variant="primary" size="sm" onClick={() => setIsModalOpen(true)} className="text-xs font-bold bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white">
           <Plus className="h-3.5 w-3.5 mr-1" /> New Trading Challenge
         </Button>
       </div>
@@ -70,10 +70,10 @@ export const GoalsPage: React.FC = () => {
           return (
             <Card
               key={g.id}
-              className={`p-5 border flex flex-col justify-between space-y-4 transition-all ${
+              className={`p-5 flex flex-col justify-between space-y-4 transition-all ${
                 isDone
-                  ? 'border-emerald-600/50 bg-emerald-950/10'
-                  : 'border-slate-800 bg-slate-900/90'
+                  ? 'border-emerald-300 bg-emerald-50/70'
+                  : ''
               }`}
             >
               <div className="space-y-3">
@@ -82,24 +82,24 @@ export const GoalsPage: React.FC = () => {
                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                       {g.category.replace('_', ' ')}
                     </span>
-                    <h3 className="text-sm font-bold text-white mt-0.5">{g.title}</h3>
+                    <h3 className="text-sm font-bold text-slate-900 mt-0.5">{g.title}</h3>
                   </div>
                   <Badge variant={isDone ? 'profit' : 'info'} size="sm">
                     {isDone ? 'ACHIEVED' : 'IN PROGRESS'}
                   </Badge>
                 </div>
 
-                {g.notes && <p className="text-xs text-slate-400 leading-relaxed">{g.notes}</p>}
+                {g.notes && <p className="text-xs text-slate-600 leading-relaxed">{g.notes}</p>}
 
                 {/* Progress Bar */}
                 <div className="space-y-1.5 pt-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Progress:</span>
-                    <span className="font-mono font-bold text-white">
+                    <span className="text-slate-500">Progress:</span>
+                    <span className="font-mono font-bold text-slate-900">
                       {g.current_value} / {g.target_value} {g.unit} ({progressPct}%)
                     </span>
                   </div>
-                  <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all duration-300 ${
                         isDone ? 'bg-profit' : 'bg-primary'
@@ -111,7 +111,7 @@ export const GoalsPage: React.FC = () => {
               </div>
 
               {/* Progress Step Incrementer */}
-              <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                 <Button
                   variant="outline"
                   size="sm"
@@ -123,7 +123,7 @@ export const GoalsPage: React.FC = () => {
                 </Button>
 
                 {isDone && (
-                  <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1">
+                  <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1">
                     <Award className="h-4 w-4" /> Challenge Mastered
                   </span>
                 )}
@@ -178,17 +178,17 @@ export const GoalsPage: React.FC = () => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-slate-300">Target Strategy Notes</label>
+            <label className="text-xs font-semibold text-slate-700">Target Strategy Notes</label>
             <textarea
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="How will you hold yourself accountable to this goal?"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-xs text-slate-100"
+              className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs text-slate-900"
             />
           </div>
 
-          <div className="flex justify-end pt-4 border-t border-slate-800">
+          <div className="flex justify-end pt-4 border-t border-slate-100">
             <Button type="submit" variant="primary" size="sm">
               Launch Challenge
             </Button>

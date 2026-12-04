@@ -66,50 +66,50 @@ export const PortfolioTrackerPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
             Long-Term Portfolio Tracker
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Segregated long-term holdings, compounding assets, and capital allocations
           </p>
         </div>
 
-        <Button variant="primary" size="sm" onClick={() => setIsModalOpen(true)} className="text-xs font-semibold">
+        <Button variant="primary" size="sm" onClick={() => setIsModalOpen(true)} className="text-xs font-bold bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white">
           <Plus className="h-3.5 w-3.5 mr-1" /> Add Asset Holding
         </Button>
       </div>
 
       {/* Portfolio Overview Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
-          <span className="text-[11px] font-semibold text-slate-400">PORTFOLIO VALUATION</span>
-          <p className="text-xl font-bold font-mono text-white tracking-tight">
+        <Card className="p-4 space-y-1.5">
+          <span className="text-[11px] font-bold text-slate-500">PORTFOLIO VALUATION</span>
+          <p className="text-xl font-bold font-mono text-slate-900 tracking-tight">
             {formatCurrency(totalValuation)}
           </p>
           <p className="text-[10px] text-slate-500">Current market value</p>
         </Card>
 
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
-          <span className="text-[11px] font-semibold text-slate-400">TOTAL INVESTED</span>
-          <p className="text-xl font-bold font-mono text-slate-300 tracking-tight">
+        <Card className="p-4 space-y-1.5">
+          <span className="text-[11px] font-bold text-slate-500">TOTAL INVESTED</span>
+          <p className="text-xl font-bold font-mono text-slate-700 tracking-tight">
             {formatCurrency(totalInvested)}
           </p>
           <p className="text-[10px] text-slate-500">Principal capital cost</p>
         </Card>
 
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
-          <span className="text-[11px] font-semibold text-slate-400">UNREALIZED RETURN</span>
+        <Card className="p-4 space-y-1.5">
+          <span className="text-[11px] font-bold text-slate-500">UNREALIZED RETURN</span>
           <div className="flex items-baseline justify-between">
             <span
               className={`text-xl font-bold font-mono tracking-tight ${
-                totalUnrealizedPnl >= 0 ? 'text-profit' : 'text-loss'
+                totalUnrealizedPnl >= 0 ? 'text-emerald-600' : 'text-red-600'
               }`}
             >
               {formatCurrency(totalUnrealizedPnl)}
             </span>
             <span
               className={`text-xs font-mono font-semibold ${
-                totalUnrealizedPnl >= 0 ? 'text-profit' : 'text-loss'
+                totalUnrealizedPnl >= 0 ? 'text-emerald-600' : 'text-red-600'
               }`}
             >
               {formatPercent(portfolioReturnPct)}
@@ -118,9 +118,9 @@ export const PortfolioTrackerPage: React.FC = () => {
           <p className="text-[10px] text-slate-500">Paper gain / loss</p>
         </Card>
 
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
-          <span className="text-[11px] font-semibold text-slate-400">DIVIDENDS EARNED</span>
-          <p className="text-xl font-bold font-mono text-emerald-400 tracking-tight">
+        <Card className="p-4 space-y-1.5">
+          <span className="text-[11px] font-bold text-slate-500">DIVIDENDS EARNED</span>
+          <p className="text-xl font-bold font-mono text-emerald-600 tracking-tight">
             {formatCurrency(totalDividends)}
           </p>
           <p className="text-[10px] text-slate-500">Cash distribution received</p>
@@ -128,16 +128,16 @@ export const PortfolioTrackerPage: React.FC = () => {
       </div>
 
       {/* Holdings Table */}
-      <Card className="p-0 border-slate-800 bg-slate-900/90 overflow-hidden">
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between">
+      <Card className="p-0 overflow-hidden">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between">
           <CardTitle>Asset Holdings</CardTitle>
-          <span className="text-xs text-slate-400">{holdings.length} Positions</span>
+          <span className="text-xs text-slate-500">{holdings.length} Positions</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/40 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <tr className="border-b border-slate-100 bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 <th className="py-3 px-4">Symbol</th>
                 <th className="py-3 px-4">Asset Class</th>
                 <th className="py-3 px-4">Sector</th>
@@ -149,34 +149,34 @@ export const PortfolioTrackerPage: React.FC = () => {
                 <th className="py-3 px-4 text-center">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-xs">
+            <tbody className="divide-y divide-slate-100 text-xs">
               {holdings.map((h) => {
                 const isProfitable = h.unrealized_pnl >= 0;
                 return (
-                  <tr key={h.id} className="hover:bg-slate-800/40 transition-colors">
+                  <tr key={h.id} className="hover:bg-slate-50 transition-colors">
                     <td className="py-3.5 px-4">
-                      <p className="font-bold text-white">{h.symbol}</p>
-                      <p className="text-[11px] text-slate-400 truncate max-w-[140px]">{h.name}</p>
+                      <p className="font-bold text-slate-900">{h.symbol}</p>
+                      <p className="text-[11px] text-slate-500 truncate max-w-[140px]">{h.name}</p>
                     </td>
-                    <td className="py-3.5 px-4 uppercase text-[11px] text-slate-400">
+                    <td className="py-3.5 px-4 uppercase text-[11px] text-slate-500">
                       <Badge variant="outline" size="sm">
                         {h.asset_class}
                       </Badge>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-400 text-xs">{h.sector || 'General'}</td>
-                    <td className="py-3.5 px-4 text-right font-mono text-slate-200">{h.quantity}</td>
-                    <td className="py-3.5 px-4 text-right font-mono text-slate-400">
+                    <td className="py-3.5 px-4 text-slate-600 text-xs">{h.sector || 'General'}</td>
+                    <td className="py-3.5 px-4 text-right font-mono text-slate-800">{h.quantity}</td>
+                    <td className="py-3.5 px-4 text-right font-mono text-slate-500">
                       ${h.average_buy_price.toFixed(2)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-white font-semibold">
+                    <td className="py-3.5 px-4 text-right font-mono text-slate-900 font-semibold">
                       ${h.current_price.toFixed(2)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-slate-200">
+                    <td className="py-3.5 px-4 text-right font-mono text-slate-800">
                       {formatCurrency(h.current_valuation)}
                     </td>
                     <td
                       className={`py-3.5 px-4 text-right font-mono font-bold ${
-                        isProfitable ? 'text-profit' : 'text-loss'
+                        isProfitable ? 'text-emerald-600' : 'text-red-600'
                       }`}
                     >
                       {formatCurrency(h.unrealized_pnl)}
@@ -184,7 +184,7 @@ export const PortfolioTrackerPage: React.FC = () => {
                     <td className="py-3.5 px-4 text-center">
                       <button
                         onClick={() => deleteHolding(h.id)}
-                        className="text-slate-500 hover:text-loss transition-colors p-1"
+                        className="text-slate-400 hover:text-red-600 transition-colors p-1"
                         title="Remove holding"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -269,17 +269,17 @@ export const PortfolioTrackerPage: React.FC = () => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-slate-300">Investment Thesis</label>
+            <label className="text-xs font-semibold text-slate-700">Investment Thesis</label>
             <textarea
               rows={2}
               value={thesis}
               onChange={(e) => setThesis(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-2.5 text-xs text-slate-100"
+              className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs text-slate-900"
               placeholder="Why are you allocating capital to this long term?"
             />
           </div>
 
-          <div className="flex justify-end pt-4 border-t border-slate-800">
+          <div className="flex justify-end pt-4 border-t border-slate-100">
             <Button type="submit" variant="primary" size="sm">
               Add to Portfolio
             </Button>

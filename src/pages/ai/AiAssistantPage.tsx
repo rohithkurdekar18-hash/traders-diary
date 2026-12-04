@@ -80,23 +80,23 @@ export const AiAssistantPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Bot className="h-6 w-6 text-blue-400" /> AI Trading Assistant
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
+            <Bot className="h-6 w-6 text-blue-600" /> AI Trading Assistant
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Institutional performance analysis grounded strictly in your personal trade logs
           </p>
         </div>
 
-        <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 p-1 rounded-xl">
+        <div className="flex items-center gap-1 bg-white border border-slate-200 p-1 rounded-xl shadow-sm">
           {(['review', 'setups', 'mistakes', 'chat'] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === tab
-                  ? 'bg-blue-600/20 text-blue-400 border border-blue-500/30'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               {tab}
@@ -106,9 +106,9 @@ export const AiAssistantPage: React.FC = () => {
       </div>
 
       {/* Disclaimers & Ethics Banner */}
-      <div className="p-3 rounded-xl bg-blue-950/20 border border-blue-900/40 text-[11px] text-blue-300 flex items-center justify-between">
-        <span className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-blue-400 shrink-0" />
+      <div className="p-3 rounded-xl bg-blue-50/90 border border-blue-200 text-[11px] text-blue-800 flex items-center justify-between">
+        <span className="flex items-center gap-2 font-medium">
+          <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0" />
           The AI assistant analyzes only your historical database entries. It never guarantees returns and makes no autonomous trades.
         </span>
         <Badge variant="outline" size="sm">Grounded Analytics</Badge>
@@ -116,48 +116,48 @@ export const AiAssistantPage: React.FC = () => {
 
       {activeTab === 'review' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="p-5 border-slate-800 bg-slate-900/90 space-y-4">
+          <Card className="p-5 space-y-4">
             <CardHeader className="pb-2 border-b-0 mb-1">
-              <CardTitle className="text-emerald-400 flex items-center gap-2">
+              <CardTitle className="text-emerald-700 flex items-center gap-2">
                 <Sparkles className="h-4 w-4" /> Core Statistical Edge
               </CardTitle>
             </CardHeader>
-            <div className="space-y-3 text-xs leading-relaxed text-slate-300">
+            <div className="space-y-3 text-xs leading-relaxed text-slate-700">
               <p>
-                • <strong className="text-white">Positive Expectancy:</strong> Your current expectancy is{' '}
-                <span className="font-mono text-emerald-400 font-bold">{formatCurrency(kpis.expectancy)}</span> per trade.
+                • <strong className="text-slate-900">Positive Expectancy:</strong> Your current expectancy is{' '}
+                <span className="font-mono text-emerald-600 font-bold">{formatCurrency(kpis.expectancy)}</span> per trade.
                 Across a 100-trade sample size at this frequency, projected net return is approx{' '}
-                <span className="font-mono text-white font-bold">{formatCurrency(kpis.expectancy * 100)}</span>.
+                <span className="font-mono text-slate-900 font-bold">{formatCurrency(kpis.expectancy * 100)}</span>.
               </p>
               <p>
-                • <strong className="text-white">Profit Factor Edge:</strong> A profit factor of{' '}
-                <span className="font-mono text-blue-400 font-bold">{kpis.profitFactor.toFixed(2)}</span> indicates that your gross
+                • <strong className="text-slate-900">Profit Factor Edge:</strong> A profit factor of{' '}
+                <span className="font-mono text-blue-600 font-bold">{kpis.profitFactor.toFixed(2)}</span> indicates that your gross
                 winning trades exceed your gross losses by {((kpis.profitFactor - 1) * 100).toFixed(0)}%.
               </p>
               <p>
-                • <strong className="text-white">Directional Asymmetry:</strong> Your long trades generated{' '}
-                <span className="font-mono text-emerald-400 font-bold">{formatCurrency(longNet)}</span>, while short trades produced{' '}
-                <span className="font-mono text-slate-200 font-bold">{formatCurrency(shortNet)}</span>. Consider sizing up on bullish trend-following setups.
+                • <strong className="text-slate-900">Directional Asymmetry:</strong> Your long trades generated{' '}
+                <span className="font-mono text-emerald-600 font-bold">{formatCurrency(longNet)}</span>, while short trades produced{' '}
+                <span className="font-mono text-slate-800 font-bold">{formatCurrency(shortNet)}</span>. Consider sizing up on bullish trend-following setups.
               </p>
             </div>
           </Card>
 
-          <Card className="p-5 border-slate-800 bg-slate-900/90 space-y-4">
+          <Card className="p-5 space-y-4">
             <CardHeader className="pb-2 border-b-0 mb-1">
-              <CardTitle className="text-amber-400 flex items-center gap-2">
+              <CardTitle className="text-orange-600 flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4" /> Capital Preservation Risks
               </CardTitle>
             </CardHeader>
-            <div className="space-y-3 text-xs leading-relaxed text-slate-300">
+            <div className="space-y-3 text-xs leading-relaxed text-slate-700">
               <p>
-                • <strong className="text-white">Drawdown Vulnerability:</strong> Maximum drawdown stands at{' '}
-                <span className="font-mono text-loss font-bold">-{formatCurrency(kpis.maxDrawdown)}</span> (-{kpis.maxDrawdownPct}% of equity).
+                • <strong className="text-slate-900">Drawdown Vulnerability:</strong> Maximum drawdown stands at{' '}
+                <span className="font-mono text-red-600 font-bold">-{formatCurrency(kpis.maxDrawdown)}</span> (-{kpis.maxDrawdownPct}% of equity).
                 Ensure position size does not exceed {profile?.risk_per_trade_pct || 1}% per trade.
               </p>
               <p>
-                • <strong className="text-white">Consecutive Loss Factor:</strong> Max recorded losing streak is{' '}
-                <span className="font-mono text-amber-400 font-bold">{kpis.consecutiveLossesMax} trades</span>. Enforce your hard daily loss limit of{' '}
-                <span className="font-mono text-white font-bold">{formatCurrency(profile?.max_daily_loss || 500)}</span> to avoid emotional spiral.
+                • <strong className="text-slate-900">Consecutive Loss Factor:</strong> Max recorded losing streak is{' '}
+                <span className="font-mono text-orange-600 font-bold">{kpis.consecutiveLossesMax} trades</span>. Enforce your hard daily loss limit of{' '}
+                <span className="font-mono text-slate-900 font-bold">{formatCurrency(profile?.max_daily_loss || 500)}</span> to avoid emotional spiral.
               </p>
             </div>
           </Card>
@@ -165,17 +165,17 @@ export const AiAssistantPage: React.FC = () => {
       )}
 
       {activeTab === 'setups' && (
-        <Card className="p-5 border-slate-800 bg-slate-900/90 space-y-4">
+        <Card className="p-5 space-y-4">
           <CardTitle>Strategy Edge Comparison</CardTitle>
-          <div className="space-y-3 text-xs text-slate-300">
+          <div className="space-y-3 text-xs text-slate-700">
             {strategies.map((s) => {
               const stratTrades = trades.filter((t) => t.strategy_id === s.id);
               const pnl = stratTrades.reduce((sum, t) => sum + (t.net_pnl || 0), 0);
               return (
-                <div key={s.id} className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+                <div key={s.id} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                   <div>
-                    <h4 className="font-semibold text-white">{s.name}</h4>
-                    <p className="text-[11px] text-slate-400">{stratTrades.length} trades recorded • Target RR: {s.expected_rr}R</p>
+                    <h4 className="font-bold text-slate-900">{s.name}</h4>
+                    <p className="text-[11px] text-slate-500">{stratTrades.length} trades recorded • Target RR: {s.expected_rr}R</p>
                   </div>
                   <Badge variant={pnl >= 0 ? 'profit' : 'loss'} size="md" className="font-mono font-bold">
                     {formatCurrency(pnl)}
@@ -188,25 +188,25 @@ export const AiAssistantPage: React.FC = () => {
       )}
 
       {activeTab === 'mistakes' && (
-        <Card className="p-5 border-slate-800 bg-slate-900/90 space-y-4">
+        <Card className="p-5 space-y-4">
           <CardTitle>Mistake Frequency & Rule Breaches</CardTitle>
           <div className="space-y-3">
             {allMistakes.length > 0 ? (
               allMistakes.map((m, i) => (
-                <div key={i} className="p-3 rounded-xl bg-red-950/20 border border-red-900/40 text-xs text-red-200 flex items-center justify-between">
+                <div key={i} className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center justify-between">
                   <span>{m}</span>
                   <Badge variant="loss" size="sm">Rule Breach</Badge>
                 </div>
               ))
             ) : (
-              <p className="text-xs text-slate-400 italic">No recurring rule breaches recorded in current filtered trades.</p>
+              <p className="text-xs text-slate-500 italic">No recurring rule breaches recorded in current filtered trades.</p>
             )}
           </div>
         </Card>
       )}
 
       {activeTab === 'chat' && (
-        <Card className="p-5 border-slate-800 bg-slate-900/90 flex flex-col h-[460px]">
+        <Card className="p-5 flex flex-col h-[460px]">
           <div className="flex-1 overflow-y-auto space-y-3 pr-2">
             {chatMessages.map((msg, i) => (
               <div
@@ -224,7 +224,7 @@ export const AiAssistantPage: React.FC = () => {
                   className={`p-3.5 rounded-2xl max-w-lg ${
                     msg.role === 'user'
                       ? 'bg-blue-600 text-white rounded-br-none'
-                      : 'bg-slate-950/80 border border-slate-800 text-slate-200 rounded-bl-none'
+                      : 'bg-slate-50 border border-slate-200 text-slate-800 rounded-bl-none'
                   }`}
                 >
                   {msg.content}
@@ -233,12 +233,12 @@ export const AiAssistantPage: React.FC = () => {
             ))}
           </div>
 
-          <form onSubmit={handleSendMessage} className="pt-4 border-t border-slate-800 flex gap-2">
+          <form onSubmit={handleSendMessage} className="pt-4 border-t border-slate-100 flex gap-2">
             <input
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               placeholder="Ask AI about your edge, win rate, or trading mistakes..."
-              className="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-primary"
+              className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white"
             />
             <Button type="submit" variant="primary" size="sm" className="font-semibold">
               <Send className="h-3.5 w-3.5" />

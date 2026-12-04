@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Upload,
   Download,
@@ -16,15 +16,30 @@ import { Card, CardTitle, CardHeader } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Input, Select } from '../../components/ui/Input';
 import { Badge } from '../../components/ui/Badge';
+import { useAuthStore } from '../../store/authStore';
 import { useTradeStore } from '../../store/tradeStore';
 import { useAccountStore } from '../../store/accountStore';
+import { useWatchlistStore, useGoalStore, useBacktestStore } from '../../store/watchlistStore';
+import { usePsychologyStore } from '../../store/psychologyStore';
+import { usePortfolioStore } from '../../store/portfolioStore';
+import { downloadFullExcelWorkbook, importFullExcelWorkbook } from '../../lib/excelDb';
 import { Trade } from '../../types/database.types';
 import { formatCurrency, formatPercent } from '../../lib/utils';
 
 export const ImportExportPage: React.FC = () => {
-  const { trades, addTrade, getPortfolioKpis } = useTradeStore();
-  const { accounts } = useAccountStore();
+  const { initialize } = useAuthStore();
+  const { trades, addTrade, getPortfolioKpis, fetchTrades, fetchStrategies } = useTradeStore();
+  const { accounts, fetchAccounts } = useAccountStore();
+  const reloadWatchlist = useWatchlistStore((s) => s.reloadFromStorage);
+  const reloadGoals = useGoalStore((s) => s.reloadFromStorage);
+  const reloadBacktests = useBacktestStore((s) => s.reloadFromStorage);
+  const reloadPsychology = usePsychologyStore((s) => s.reloadFromStorage);
+  const reloadPortfolio = usePortfolioStore((s) => s.reloadFromStorage);
   const kpis = getPortfolioKpis();
+
+  const excelFileInputRef = useRef<HTMLInputElement>(null);
+  const [excelRestoreMsg, setExcelRestoreMsg] = useState<string | null>(null);
+  const [excelRestoreErr, setExcelRestoreErr] = useState<string | null>(null);
 
   // Import workflow states
   const [file, setFile] = useState<File | null>(null);
@@ -186,45 +201,45 @@ export const ImportExportPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
           Import & Export Center
         </h1>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-600">
           Seamlessly ingest broker trade logs and generate institutional audit reports
         </p>
       </div>
 
       {importSuccessCount !== null && (
-        <div className="p-4 rounded-xl bg-green-950/60 border border-green-800 text-xs text-green-300 flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2 font-medium">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
           <span>Successfully imported {importSuccessCount} trades into your active journal!</span>
         </div>
       )}
 
       {/* CSV Import Flow */}
-      <Card className="p-5 border-slate-800 bg-slate-900/90 space-y-5">
+      <Card className="p-5 space-y-5">
         <CardHeader className="pb-2 border-b-0 mb-1">
           <CardTitle>
-            <Upload className="h-5 w-5 text-blue-400" /> Multi-Step CSV Broker Import
+            <Upload className="h-5 w-5 text-blue-600" /> Multi-Step CSV Broker Import
           </CardTitle>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Upload CSV exports from Interactive Brokers, Zerodha, Thinkorswim, TradingView, or custom templates.
           </p>
         </CardHeader>
 
-        <div className="p-6 rounded-2xl border-2 border-dashed border-slate-800 bg-slate-950/40 text-center space-y-3">
-          <FileSpreadsheet className="h-10 w-10 text-slate-500 mx-auto" />
+        <div className="p-6 rounded-2xl border-2 border-dashed border-slate-300 bg-sky-50/40 text-center space-y-3">
+          <FileSpreadsheet className="h-10 w-10 text-blue-500 mx-auto" />
           <div>
             <label className="cursor-pointer">
-              <span className="text-sm font-semibold text-blue-400 hover:underline">
+              <span className="text-sm font-bold text-blue-600 hover:underline">
                 Choose CSV File
               </span>
               <input type="file" accept=".csv" onChange={handleFileUpload} className="hidden" />
             </label>
-            <p className="text-xs text-slate-400 mt-1">Supports standard broker exports</p>
+            <p className="text-xs text-slate-500 mt-1">Supports standard broker exports</p>
           </div>
           {file && (
-            <p className="text-xs text-emerald-400 font-mono font-semibold">
+            <p className="text-xs text-emerald-600 font-mono font-bold">
               Selected: {file.name} ({parsedData.length} records detected)
             </p>
           )}
@@ -232,8 +247,8 @@ export const ImportExportPage: React.FC = () => {
 
         {/* Column Mapping Step */}
         {parsedData.length > 0 && (
-          <div className="space-y-4 pt-4 border-t border-slate-800">
-            <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+          <div className="space-y-4 pt-4 border-t border-slate-100">
+            <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
               Step 2: Map CSV Columns
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -320,35 +335,126 @@ export const ImportExportPage: React.FC = () => {
       </Card>
 
       {/* Export Section */}
-      <Card className="p-5 border-slate-800 bg-slate-900/90 space-y-4">
+      <Card className="p-5 space-y-4">
         <CardHeader className="pb-2 border-b-0 mb-1">
           <CardTitle>
-            <Download className="h-5 w-5 text-emerald-400" /> Export Data & Reports
+            <Download className="h-5 w-5 text-emerald-600" /> Export Data & Reports
           </CardTitle>
-          <p className="text-xs text-slate-400">Download formatted CSV datasets or high-fidelity PDF performance audits.</p>
+          <p className="text-xs text-slate-500">Download formatted CSV datasets or high-fidelity PDF performance audits.</p>
         </CardHeader>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
             <div>
-              <h4 className="text-sm font-semibold text-white">Full Trade Journal (CSV)</h4>
-              <p className="text-xs text-slate-400 mt-0.5">All executions, R-multiples, and financial metrics</p>
+              <h4 className="text-sm font-bold text-slate-900">Full Trade Journal (CSV)</h4>
+              <p className="text-xs text-slate-500 mt-0.5">All executions, R-multiples, and financial metrics</p>
             </div>
             <Button variant="outline" size="sm" onClick={handleExportCsv} className="text-xs">
               <Download className="h-3.5 w-3.5 mr-1" /> Export CSV
             </Button>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
             <div>
-              <h4 className="text-sm font-semibold text-white">Performance Audit Report (PDF)</h4>
-              <p className="text-xs text-slate-400 mt-0.5">Formatted executive summary with KPI metrics</p>
+              <h4 className="text-sm font-bold text-slate-900">Performance Audit Report (PDF)</h4>
+              <p className="text-xs text-slate-500 mt-0.5">Formatted executive summary with KPI metrics</p>
             </div>
             <Button variant="primary" size="sm" onClick={handleExportPdfReport} className="text-xs font-semibold">
               <FileText className="h-3.5 w-3.5 mr-1" /> Generate PDF
             </Button>
           </div>
         </div>
+      </Card>
+
+      {/* Full Multi-Sheet Excel Database Backup & Restore */}
+      <Card className="p-5 space-y-4">
+        <CardHeader className="pb-2 border-b-0 mb-1">
+          <CardTitle>
+            <FileSpreadsheet className="h-5 w-5 text-emerald-600" /> Full Multi-Sheet Excel Database (.xlsx)
+          </CardTitle>
+          <p className="text-xs text-slate-500">
+            Export or restore your entire Trader&apos;s Diary database across all 10 worksheets (Trades, Accounts, Watchlist, Strategies, Psychology, Journal, Portfolio, Goals, Backtests, Profile).
+          </p>
+        </CardHeader>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3">
+            <div>
+              <h4 className="text-sm font-bold text-slate-900">Export Full Excel Workbook</h4>
+              <p className="text-xs text-slate-600 mt-0.5">Downloads Traders_Diary_Database.xlsx with all 10 sheets</p>
+            </div>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                downloadFullExcelWorkbook();
+                setExcelRestoreErr(null);
+                setExcelRestoreMsg('Downloaded Traders_Diary_Database.xlsx');
+                setTimeout(() => setExcelRestoreMsg(null), 3500);
+              }}
+              className="text-xs font-semibold shrink-0"
+            >
+              <Download className="h-3.5 w-3.5 mr-1" /> Download .xlsx
+            </Button>
+          </div>
+
+          <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-3">
+            <div>
+              <h4 className="text-sm font-bold text-slate-900">Restore From Excel Workbook</h4>
+              <p className="text-xs text-slate-600 mt-0.5">Load a saved .xlsx workbook and sync all app records</p>
+            </div>
+            <div>
+              <input
+                ref={excelFileInputRef}
+                type="file"
+                accept=".xlsx,.xls"
+                className="hidden"
+                onChange={async (e) => {
+                  const uploaded = e.target.files?.[0];
+                  if (!uploaded) return;
+                  try {
+                    setExcelRestoreErr(null);
+                    await importFullExcelWorkbook(uploaded);
+                    await initialize();
+                    await fetchAccounts();
+                    await fetchTrades();
+                    await fetchStrategies();
+                    reloadWatchlist();
+                    reloadGoals();
+                    reloadBacktests();
+                    reloadPsychology();
+                    reloadPortfolio();
+                    setExcelRestoreMsg(`Restored full Excel database from ${uploaded.name}`);
+                    setTimeout(() => setExcelRestoreMsg(null), 4000);
+                  } catch (err: any) {
+                    setExcelRestoreErr(err?.message || 'Could not read Excel workbook.');
+                  } finally {
+                    e.target.value = '';
+                  }
+                }}
+              />
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => excelFileInputRef.current?.click()}
+                className="text-xs font-semibold shrink-0"
+              >
+                <Upload className="h-3.5 w-3.5 mr-1" /> Restore .xlsx
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {excelRestoreMsg && (
+          <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-700 flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0" /> {excelRestoreMsg}
+          </div>
+        )}
+        {excelRestoreErr && (
+          <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs font-medium text-red-700 flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" /> {excelRestoreErr}
+          </div>
+        )}
       </Card>
     </div>
   );

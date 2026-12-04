@@ -1,4 +1,15 @@
-export type MarketType = 'stocks' | 'options' | 'futures' | 'forex' | 'crypto' | 'commodities' | 'investing';
+export type MarketType =
+  | 'indian_stocks'
+  | 'indian_options'
+  | 'indian_futures'
+  | 'indian_commodities'
+  | 'crypto'
+  | 'forex'
+  | 'stocks'
+  | 'options'
+  | 'futures'
+  | 'commodities'
+  | 'investing';
 export type TradingStyle = 'scalping' | 'intraday' | 'swing' | 'positional' | 'long_term';
 export type TradeDirection = 'long' | 'short';
 export type TradeStatus = 'open' | 'closed' | 'cancelled' | 'breakeven';

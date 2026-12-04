@@ -76,10 +76,10 @@ export const TradingCalendarPage: React.FC = () => {
       {/* Calendar Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
             Trading Calendar
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Daily net performance, execution frequency, and discipline consistency
           </p>
         </div>
@@ -94,11 +94,11 @@ export const TradingCalendarPage: React.FC = () => {
             {format(currentMonth, 'MMMM yyyy')}: {formatCurrency(monthNetPnl)} ({monthWins}W / {monthTrades.length - monthWins}L)
           </Badge>
 
-          <div className="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-xl p-1">
+          <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 shadow-sm">
             <Button variant="ghost" size="icon" onClick={prevMonth} className="h-7 w-7">
               <ChevronLeft className="h-4 w-4" />
             </Button>
-            <span className="text-xs font-semibold px-2 text-slate-200">
+            <span className="text-xs font-bold px-2 text-slate-800">
               {format(currentMonth, 'MMM yyyy')}
             </span>
             <Button variant="ghost" size="icon" onClick={nextMonth} className="h-7 w-7">
@@ -109,16 +109,16 @@ export const TradingCalendarPage: React.FC = () => {
       </div>
 
       {/* Calendar Matrix Card */}
-      <Card className="p-4 border-slate-800 bg-slate-900/90 overflow-hidden">
+      <Card className="p-4 overflow-hidden">
         {/* Days of Week Header */}
-        <div className="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-semibold text-slate-400 uppercase tracking-wider py-2 border-b border-slate-800">
+        <div className="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-bold text-slate-500 uppercase tracking-wider py-2 border-b border-slate-100">
           <div>Mon</div>
           <div>Tue</div>
           <div>Wed</div>
           <div>Thu</div>
           <div>Fri</div>
-          <div className="text-slate-600">Sat</div>
-          <div className="text-slate-600">Sun</div>
+          <div className="text-slate-400">Sat</div>
+          <div className="text-slate-400">Sun</div>
         </div>
 
         {/* Calendar Day Cells */}
@@ -141,29 +141,29 @@ export const TradingCalendarPage: React.FC = () => {
                 }}
                 className={`min-h-[96px] p-2 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                   !isCurrentMonth
-                    ? 'opacity-30 border-slate-900 bg-slate-950/20'
+                    ? 'opacity-40 border-slate-100 bg-slate-50/40'
                     : hasTrades
                     ? isProfit
-                      ? 'border-green-800/60 bg-green-950/20 hover:border-green-500'
+                      ? 'border-emerald-200 bg-emerald-50/70 hover:border-emerald-400'
                       : isLoss
-                      ? 'border-red-800/60 bg-red-950/20 hover:border-red-500'
-                      : 'border-slate-700 bg-slate-800/40 hover:border-slate-500'
-                    : 'border-slate-800/60 bg-slate-950/40 hover:border-slate-700'
+                      ? 'border-red-200 bg-red-50/70 hover:border-red-400'
+                      : 'border-slate-200 bg-slate-50 hover:border-slate-400'
+                    : 'border-slate-100 bg-white/70 hover:border-blue-300'
                 }`}
               >
                 {/* Date number */}
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-xs font-semibold ${
+                    className={`text-xs font-bold ${
                       isSameDay(day, new Date())
                         ? 'h-5 w-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]'
-                        : 'text-slate-400'
+                        : 'text-slate-600'
                     }`}
                   >
                     {format(day, 'd')}
                   </span>
                   {hasTrades && (
-                    <span className="text-[10px] font-mono font-medium text-slate-400">
+                    <span className="text-[10px] font-mono font-semibold text-slate-500">
                       {dayTrades.length}T
                     </span>
                   )}
@@ -174,7 +174,7 @@ export const TradingCalendarPage: React.FC = () => {
                   <div className="text-right mt-1">
                     <p
                       className={`text-xs font-bold font-mono tracking-tight ${
-                        isProfit ? 'text-profit' : isLoss ? 'text-loss' : 'text-slate-400'
+                        isProfit ? 'text-emerald-700' : isLoss ? 'text-red-700' : 'text-slate-500'
                       }`}
                     >
                       {formatCurrency(netPnl)}
@@ -199,20 +199,20 @@ export const TradingCalendarPage: React.FC = () => {
       >
         <div className="space-y-6">
           {/* Day Summary Header */}
-          <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950/80 border border-slate-800">
+          <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
             <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase">DAY NET RESULT</span>
+              <span className="text-[10px] font-bold text-slate-500 uppercase">DAY NET RESULT</span>
               <p
                 className={`text-xl font-bold font-mono mt-0.5 ${
-                  selectedDayNetPnl >= 0 ? 'text-profit' : 'text-loss'
+                  selectedDayNetPnl >= 0 ? 'text-emerald-600' : 'text-red-600'
                 }`}
               >
                 {formatCurrency(selectedDayNetPnl)}
               </p>
             </div>
             <div className="text-right">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">EXECUTIONS</span>
-              <p className="text-base font-bold font-mono text-white mt-0.5">
+              <span className="text-[10px] font-bold text-slate-500 uppercase">EXECUTIONS</span>
+              <p className="text-base font-bold font-mono text-slate-900 mt-0.5">
                 {selectedDayTrades.length} Trades
               </p>
             </div>
@@ -220,9 +220,9 @@ export const TradingCalendarPage: React.FC = () => {
 
           {/* Trade List on this date */}
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold text-slate-300">Trades Executed on this Date</h4>
+            <h4 className="text-xs font-bold text-slate-700">Trades Executed on this Date</h4>
             {selectedDayTrades.length === 0 ? (
-              <p className="text-xs text-slate-500 italic p-4 rounded-xl bg-slate-950/40 border border-slate-800">
+              <p className="text-xs text-slate-500 italic p-4 rounded-xl bg-slate-50 border border-slate-200">
                 No trades were recorded on this day.
               </p>
             ) : (
@@ -230,21 +230,21 @@ export const TradingCalendarPage: React.FC = () => {
                 {selectedDayTrades.map((t) => (
                   <div
                     key={t.id}
-                    className="flex items-center justify-between p-3 rounded-xl bg-slate-800/40 border border-slate-800 text-xs"
+                    className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs"
                   >
                     <div className="flex items-center gap-3">
                       <Badge variant={t.direction === 'long' ? 'profit' : 'loss'} size="sm">
                         {t.direction.toUpperCase()}
                       </Badge>
                       <div>
-                        <span className="font-bold text-white">{t.symbol}</span>
-                        <span className="text-slate-400 ml-2">Qty: {t.quantity}</span>
+                        <span className="font-bold text-slate-900">{t.symbol}</span>
+                        <span className="text-slate-500 ml-2">Qty: {t.quantity}</span>
                       </div>
                     </div>
                     <div className="text-right">
                       <span
                         className={`font-mono font-bold ${
-                          (t.net_pnl || 0) >= 0 ? 'text-profit' : 'text-loss'
+                          (t.net_pnl || 0) >= 0 ? 'text-emerald-600' : 'text-red-600'
                         }`}
                       >
                         {formatCurrency(t.net_pnl)}
@@ -258,16 +258,16 @@ export const TradingCalendarPage: React.FC = () => {
 
           {/* Daily Reflection & Discipline Note */}
           {selectedDayJournal && (
-            <div className="space-y-2 p-4 rounded-xl bg-slate-800/30 border border-slate-800">
+            <div className="space-y-2 p-4 rounded-xl bg-blue-50/50 border border-blue-200">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-white flex items-center gap-1.5">
-                  <Award className="h-4 w-4 text-emerald-400" /> {selectedDayJournal.title}
+                <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  <Award className="h-4 w-4 text-emerald-600" /> {selectedDayJournal.title}
                 </span>
                 <Badge variant="profit" size="sm">
                   Discipline: {selectedDayJournal.daily_discipline_score}/100
                 </Badge>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">{selectedDayJournal.content}</p>
+              <p className="text-xs text-slate-700 leading-relaxed">{selectedDayJournal.content}</p>
             </div>
           )}
         </div>

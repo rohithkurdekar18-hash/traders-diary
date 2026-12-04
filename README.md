@@ -76,10 +76,10 @@ A full-stack, responsive, fintech SaaS trading journal and performance analytics
 - Instant CSV export of all journal records.
 - Formatted PDF Performance Audit Report generation.
 
-### 13. Supabase Cloud PostgreSQL with Row Level Security (RLS)
-- Comprehensive SQL schema in `supabase/schema.sql`.
-- Strict RLS policies guaranteeing 100% multi-tenant user record isolation.
-- Seamless dual-mode architecture: Runs offline with persistent local storage when keys are absent, or seamlessly with live Supabase PostgreSQL.
+### 13. Excel Workbook (.xlsx) Database Storage
+- Automatic multi-sheet Excel persistence to `data/Traders_Diary_Database.xlsx` via `xlsx` (SheetJS).
+- Stores all 10 collections in dedicated worksheets: `Profile`, `Accounts`, `Trades`, `Strategies`, `Watchlist`, `Psychology`, `Journal_Entries`, `Holdings`, `Goals`, and `Backtests`.
+- Supports one-click `.xlsx` backup export, restore from any `.xlsx` workbook, and direct PC Excel file linking in Settings.
 
 ---
 
@@ -90,8 +90,8 @@ A full-stack, responsive, fintech SaaS trading journal and performance analytics
 - **State Management**: Zustand
 - **Financial Calculations**: Decimal.js
 - **Charts**: Recharts
-- **Data & File Processing**: PapaParse, jsPDF, jsPDF-AutoTable, Date-fns
-- **Database & Auth**: Supabase (@supabase/supabase-js), PostgreSQL with RLS
+- **Data & File Processing**: SheetJS (`xlsx`), PapaParse, jsPDF, jsPDF-AutoTable, Date-fns
+- **Database**: Multi-sheet Excel Workbook (`data/Traders_Diary_Database.xlsx`) + Local Cache
 - **Testing**: Vitest
 
 ---
@@ -104,35 +104,25 @@ Clone the repository and install dependencies:
 npm install
 ```
 
-### 2. Configure Environment (Optional for Cloud Supabase)
+### 2. Configure Environment (Optional)
 Copy `.env.example` to `.env`:
 ```bash
 cp .env.example .env
 ```
-Add your Supabase project credentials (leave blank to run in offline local persistence mode):
-```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key
-```
 
-### 3. Setup Supabase Database
-In your Supabase project dashboard:
-1. Navigate to **SQL Editor**.
-2. Open and copy the contents of `supabase/schema.sql`.
-3. Paste into the SQL editor and click **Run**.
-
-### 4. Run Development Server
+### 3. Run Development Server
+All changes automatically save to `data/Traders_Diary_Database.xlsx`:
 ```bash
 npm run dev
 ```
 Open `http://localhost:5173` in your browser.
 
-### 5. Run Automated Tests
+### 4. Run Automated Tests
 ```bash
 npm run test
 ```
 
-### 6. Production Build
+### 5. Production Build
 ```bash
 npm run build
 ```

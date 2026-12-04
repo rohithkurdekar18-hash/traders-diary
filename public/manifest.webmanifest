@@ -1,0 +1,18 @@
+{
+  "name": "TRADER'S DIARY — Professional Trading Journal",
+  "short_name": "Trader's Diary",
+  "description": "Trade with a plan. Track every decision. Understand your performance.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e0f2fe",
+  "theme_color": "#0284c7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

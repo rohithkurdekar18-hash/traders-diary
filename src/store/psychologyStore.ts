@@ -1,16 +1,15 @@
 import { create } from 'zustand';
 import { PsychologyRecord, JournalEntry } from '../types/database.types';
+import { scheduleExcelSync, STORAGE_KEYS } from '../lib/excelDb';
 
 interface PsychologyState {
   records: PsychologyRecord[];
   journalEntries: JournalEntry[];
+  reloadFromStorage: () => void;
   addPsychologyRecord: (data: Omit<PsychologyRecord, 'id' | 'user_id' | 'created_at'>) => void;
   saveJournalEntry: (data: Omit<JournalEntry, 'id' | 'user_id' | 'created_at' | 'updated_at'>) => void;
   getEntryByDate: (date: string) => JournalEntry | undefined;
 }
-
-const LOCAL_STORAGE_PSYCHOLOGY = 'traders_diary_psychology';
-const LOCAL_STORAGE_JOURNAL = 'traders_diary_journal';
 
 const SEED_PSYCHOLOGY: PsychologyRecord[] = [
   {
@@ -68,12 +67,23 @@ const SEED_JOURNAL: JournalEntry[] = [
 ];
 
 export const usePsychologyStore = create<PsychologyState>((set, get) => {
-  const savedPsych = localStorage.getItem(LOCAL_STORAGE_PSYCHOLOGY);
-  const savedJnl = localStorage.getItem(LOCAL_STORAGE_JOURNAL);
+  const savedPsych = localStorage.getItem(STORAGE_KEYS.PSYCHOLOGY);
+  const savedJnl = localStorage.getItem(STORAGE_KEYS.JOURNAL);
+  if (!savedPsych) localStorage.setItem(STORAGE_KEYS.PSYCHOLOGY, JSON.stringify(SEED_PSYCHOLOGY));
+  if (!savedJnl) localStorage.setItem(STORAGE_KEYS.JOURNAL, JSON.stringify(SEED_JOURNAL));
 
   return {
     records: savedPsych ? JSON.parse(savedPsych) : SEED_PSYCHOLOGY,
     journalEntries: savedJnl ? JSON.parse(savedJnl) : SEED_JOURNAL,
+
+    reloadFromStorage: () => {
+      const sp = localStorage.getItem(STORAGE_KEYS.PSYCHOLOGY);
+      const sj = localStorage.getItem(STORAGE_KEYS.JOURNAL);
+      set({
+        records: sp ? JSON.parse(sp) : SEED_PSYCHOLOGY,
+        journalEntries: sj ? JSON.parse(sj) : SEED_JOURNAL,
+      });
+    },
 
     addPsychologyRecord: (data) => {
       const newRec: PsychologyRecord = {
@@ -83,8 +93,9 @@ export const usePsychologyStore = create<PsychologyState>((set, get) => {
         created_at: new Date().toISOString(),
       };
       const updated = [newRec, ...get().records];
-      localStorage.setItem(LOCAL_STORAGE_PSYCHOLOGY, JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEYS.PSYCHOLOGY, JSON.stringify(updated));
       set({ records: updated });
+      scheduleExcelSync();
     },
 
     saveJournalEntry: (data) => {
@@ -106,8 +117,9 @@ export const usePsychologyStore = create<PsychologyState>((set, get) => {
         updated = [newEntry, ...get().journalEntries];
       }
 
-      localStorage.setItem(LOCAL_STORAGE_JOURNAL, JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEYS.JOURNAL, JSON.stringify(updated));
       set({ journalEntries: updated });
+      scheduleExcelSync();
     },
 
     getEntryByDate: (date: string) => {

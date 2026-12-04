@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { TradingAccount } from '../types/database.types';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useAuthStore } from './authStore';
+import { scheduleExcelSync, STORAGE_KEYS } from '../lib/excelDb';
 
 interface AccountState {
   accounts: TradingAccount[];
@@ -14,36 +14,34 @@ interface AccountState {
   deleteAccount: (id: string) => Promise<void>;
 }
 
-const LOCAL_STORAGE_ACCOUNTS_KEY = 'traders_diary_accounts';
-
 const INITIAL_ACCOUNTS: TradingAccount[] = [
   {
-    id: 'acc_ibkr_01',
+    id: 'acc_zerodha_in_01',
     user_id: 'usr_default_demo_01',
-    account_name: 'Interactive Brokers Pro',
-    broker: 'Interactive Brokers',
-    account_type: 'margin',
-    initial_balance: 50000,
-    current_balance: 56420,
-    currency: 'USD',
+    account_name: 'Zerodha Kite (Indian Market)',
+    broker: 'Zerodha',
+    account_type: 'trading',
+    initial_balance: 200000,
+    current_balance: 215400,
+    currency: 'INR',
     is_default: true,
     is_archived: false,
-    description: 'Primary intraday & swing stock/options trading account',
+    description: 'Primary Indian NSE / BSE / F&O & MCX account in INR',
     created_at: new Date('2026-01-01').toISOString(),
     updated_at: new Date().toISOString(),
   },
   {
     id: 'acc_binance_02',
     user_id: 'usr_default_demo_01',
-    account_name: 'Binance Futures',
-    broker: 'Binance',
+    account_name: 'Binance / FX Global',
+    broker: 'Binance & Exness',
     account_type: 'trading',
     initial_balance: 10000,
     current_balance: 13850,
     currency: 'USD',
     is_default: false,
     is_archived: false,
-    description: 'Crypto perpetuals and swing setups',
+    description: 'Crypto perpetuals & Forex pairs in USD',
     created_at: new Date('2026-01-15').toISOString(),
     updated_at: new Date().toISOString(),
   },
@@ -62,25 +60,7 @@ export const useAccountStore = create<AccountState>((set, get) => ({
       return;
     }
 
-    if (isSupabaseConfigured) {
-      const { data, error } = await supabase
-        .from('accounts')
-        .select('*')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: true });
-
-      if (!error && data) {
-        set({
-          accounts: data,
-          selectedAccountId: get().selectedAccountId || (data.length > 0 ? data[0].id : null),
-          isLoading: false,
-        });
-        return;
-      }
-    }
-
-    // Local persistence
-    const saved = localStorage.getItem(LOCAL_STORAGE_ACCOUNTS_KEY);
+    const saved = localStorage.getItem(STORAGE_KEYS.ACCOUNTS);
     let accounts: TradingAccount[] = INITIAL_ACCOUNTS;
     if (saved) {
       try {
@@ -89,7 +69,8 @@ export const useAccountStore = create<AccountState>((set, get) => ({
         accounts = INITIAL_ACCOUNTS;
       }
     } else {
-      localStorage.setItem(LOCAL_STORAGE_ACCOUNTS_KEY, JSON.stringify(INITIAL_ACCOUNTS));
+      localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(INITIAL_ACCOUNTS));
+      scheduleExcelSync();
     }
 
     set({
@@ -113,44 +94,29 @@ export const useAccountStore = create<AccountState>((set, get) => ({
       updated_at: new Date().toISOString(),
     };
 
-    if (isSupabaseConfigured && user) {
-      const { data: created } = await supabase
-        .from('accounts')
-        .insert([{ ...data, user_id: user.id }])
-        .select()
-        .single();
-      if (created) {
-        set((state) => ({ accounts: [...state.accounts, created] }));
-        return created;
-      }
-    }
-
     const updated = [...get().accounts, newAccount];
-    localStorage.setItem(LOCAL_STORAGE_ACCOUNTS_KEY, JSON.stringify(updated));
+    localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(updated));
     set({ accounts: updated, selectedAccountId: newAccount.id });
+    scheduleExcelSync();
     return newAccount;
   },
 
   updateAccount: async (id, updates) => {
-    if (isSupabaseConfigured) {
-      await supabase.from('accounts').update(updates).eq('id', id);
-    }
     const updated = get().accounts.map((acc) =>
       acc.id === id ? { ...acc, ...updates, updated_at: new Date().toISOString() } : acc
     );
-    localStorage.setItem(LOCAL_STORAGE_ACCOUNTS_KEY, JSON.stringify(updated));
+    localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(updated));
     set({ accounts: updated });
+    scheduleExcelSync();
   },
 
   deleteAccount: async (id) => {
-    if (isSupabaseConfigured) {
-      await supabase.from('accounts').delete().eq('id', id);
-    }
     const updated = get().accounts.filter((acc) => acc.id !== id);
-    localStorage.setItem(LOCAL_STORAGE_ACCOUNTS_KEY, JSON.stringify(updated));
+    localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(updated));
     set({
       accounts: updated,
       selectedAccountId: get().selectedAccountId === id ? (updated[0]?.id || null) : get().selectedAccountId,
     });
+    scheduleExcelSync();
   },
 }));

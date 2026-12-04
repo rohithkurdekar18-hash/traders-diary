@@ -189,6 +189,7 @@ export interface WatchlistItem {
   instrument: string;
   market: MarketType;
   exchange?: string;
+  currency?: 'INR' | 'USD';
   current_price?: number;
   planned_entry?: number;
   stop_loss?: number;

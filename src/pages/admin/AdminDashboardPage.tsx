@@ -17,10 +17,10 @@ export const AdminDashboardPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-emerald-400" /> SaaS Admin & Platform Console
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
+            <ShieldCheck className="h-6 w-6 text-emerald-600" /> SaaS Admin & Platform Console
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             System administration, user metrics, subscription tiers, and audit logging
           </p>
         </div>
@@ -31,54 +31,54 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* Admin KPI Matrix */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
+        <Card className="p-4 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-400">REGISTERED TRADERS</span>
-            <Users className="h-4 w-4 text-blue-400" />
+            <span className="text-[11px] font-bold text-slate-500">REGISTERED TRADERS</span>
+            <Users className="h-4 w-4 text-blue-600" />
           </div>
-          <p className="text-2xl font-bold font-mono text-white">1,420</p>
-          <p className="text-[10px] text-emerald-400">+18% this month</p>
+          <p className="text-2xl font-bold font-mono text-slate-900">1,420</p>
+          <p className="text-[10px] text-emerald-600 font-semibold">+18% this month</p>
         </Card>
 
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
+        <Card className="p-4 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-400">ACTIVE PRO & ELITE</span>
-            <CreditCard className="h-4 w-4 text-emerald-400" />
+            <span className="text-[11px] font-bold text-slate-500">ACTIVE PRO & ELITE</span>
+            <CreditCard className="h-4 w-4 text-emerald-600" />
           </div>
-          <p className="text-2xl font-bold font-mono text-emerald-400">485</p>
+          <p className="text-2xl font-bold font-mono text-emerald-600">485</p>
           <p className="text-[10px] text-slate-500">34.1% SaaS conversion</p>
         </Card>
 
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
+        <Card className="p-4 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-400">EXECUTION AUDITS</span>
-            <Activity className="h-4 w-4 text-indigo-400" />
+            <span className="text-[11px] font-bold text-slate-500">EXECUTION AUDITS</span>
+            <Activity className="h-4 w-4 text-blue-600" />
           </div>
-          <p className="text-2xl font-bold font-mono text-white">42,890</p>
+          <p className="text-2xl font-bold font-mono text-slate-900">42,890</p>
           <p className="text-[10px] text-slate-500">Total journal logs</p>
         </Card>
 
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
+        <Card className="p-4 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-400">SYSTEM HEALTH</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <span className="text-[11px] font-bold text-slate-500">SYSTEM HEALTH</span>
+            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
-          <p className="text-2xl font-bold font-mono text-emerald-400">99.98%</p>
+          <p className="text-2xl font-bold font-mono text-emerald-600">99.98%</p>
           <p className="text-[10px] text-slate-500">Zero downtime reported</p>
         </Card>
       </div>
 
       {/* Subscription Plans & Feature Gates */}
-      <Card className="p-5 border-slate-800 bg-slate-900/90 space-y-4">
+      <Card className="p-5 space-y-4">
         <CardTitle>SaaS Plan Entitlement Architecture</CardTitle>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-2">
           {/* FREE PLAN */}
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-3">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-white text-sm">FREE TIER</h4>
+              <h4 className="font-bold text-slate-900 text-sm">FREE TIER</h4>
               <Badge variant="outline" size="sm">$0 / mo</Badge>
             </div>
-            <ul className="space-y-1.5 text-slate-400 text-xs">
+            <ul className="space-y-1.5 text-slate-600 text-xs">
               <li>• Single Trading Account</li>
               <li>• Basic Trade Journal</li>
               <li>• Basic KPI Analytics</li>
@@ -87,12 +87,12 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {/* PRO PLAN */}
-          <div className="p-4 rounded-xl bg-blue-950/20 border border-blue-500/40 space-y-3">
+          <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-blue-300 text-sm">PRO TIER</h4>
+              <h4 className="font-bold text-blue-900 text-sm">PRO TIER</h4>
               <Badge variant="info" size="sm">$29 / mo</Badge>
             </div>
-            <ul className="space-y-1.5 text-slate-300 text-xs">
+            <ul className="space-y-1.5 text-slate-700 text-xs">
               <li>• Unlimited Trading Accounts</li>
               <li>• Full Journal & Calendar</li>
               <li>• Advanced Risk Desk & Sizing</li>
@@ -102,12 +102,12 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {/* ELITE PLAN */}
-          <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/40 space-y-3">
+          <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="font-bold text-emerald-300 text-sm">ELITE TIER</h4>
+              <h4 className="font-bold text-emerald-900 text-sm">ELITE TIER</h4>
               <Badge variant="profit" size="sm">$79 / mo</Badge>
             </div>
-            <ul className="space-y-1.5 text-slate-300 text-xs">
+            <ul className="space-y-1.5 text-slate-700 text-xs">
               <li>• All Pro Tier Capabilities</li>
               <li>• AI Trading Assistant Integration</li>
               <li>• Backtesting Research Lab</li>

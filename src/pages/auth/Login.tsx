@@ -29,40 +29,40 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-screen flex items-center justify-center bg-gradient-to-br from-[#070d1c] via-[#0c1527] to-[#1f1107] relative overflow-hidden px-4">
+    <div className="min-h-[100dvh] w-full flex items-center justify-center bg-gradient-to-br from-sky-100 via-blue-50 to-orange-100 relative overflow-hidden px-4 py-8">
       {/* Background ambient orbs */}
-      <div className="pointer-events-none absolute -top-40 -left-40 w-96 h-96 bg-blue-600/25 rounded-full blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl" />
+      <div className="pointer-events-none absolute -top-40 -left-40 w-96 h-96 bg-sky-300/40 rounded-full blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 w-96 h-96 bg-orange-300/40 rounded-full blur-3xl" />
       <div className="w-full max-w-md space-y-6 relative z-10">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex h-12 w-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 items-center justify-center shadow-lg shadow-blue-500/20 mb-2">
+          <div className="inline-flex h-12 w-12 rounded-2xl bg-gradient-to-tr from-blue-600 via-sky-500 to-orange-500 items-center justify-center shadow-lg shadow-blue-500/20 mb-2">
             <TrendingUp className="h-6 w-6 text-white" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">TRADER'S DIARY</h1>
-          <p className="text-xs text-slate-400">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">TRADER'S DIARY</h1>
+          <p className="text-xs text-slate-600">
             Trade with a plan. Track every decision. Understand your performance.
           </p>
         </div>
 
         {/* Card */}
-        <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6">
+        <div className="p-8 rounded-2xl bg-white/95 border border-slate-200 shadow-xl space-y-6">
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold text-white">Sign In to Journal</h2>
-            <p className="text-xs text-slate-400">Enter your credentials to access your trading records</p>
+            <h2 className="text-lg font-bold text-slate-900">Sign In to Journal</h2>
+            <p className="text-xs text-slate-500">Enter your credentials to access your trading records</p>
           </div>
 
           {error && (
-            <div className="p-3 rounded-lg bg-red-950/60 border border-red-800/80 text-xs text-red-300">
+            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1">
-              <label className="text-xs font-medium text-slate-300">Email Address</label>
+              <label className="text-xs font-semibold text-slate-700">Email Address</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+                <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400 z-10" />
                 <Input
                   type="email"
                   required
@@ -76,13 +76,13 @@ export const Login: React.FC = () => {
 
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-slate-300">Password</label>
-                <Link to="/forgot-password" className="text-[11px] text-blue-400 hover:underline">
+                <label className="text-xs font-semibold text-slate-700">Password</label>
+                <Link to="/forgot-password" className="text-[11px] text-blue-600 font-medium hover:underline">
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+                <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400 z-10" />
                 <Input
                   type="password"
                   required
@@ -94,15 +94,15 @@ export const Login: React.FC = () => {
               </div>
             </div>
 
-            <Button type="submit" variant="primary" className="w-full" isLoading={isLoading}>
+            <Button type="submit" variant="primary" className="w-full font-bold bg-gradient-to-r from-blue-600 to-indigo-600" isLoading={isLoading}>
               Sign In to Terminal <ArrowRight className="h-4 w-4 ml-1" />
             </Button>
           </form>
 
-          <div className="pt-4 border-t border-slate-800 text-center">
-            <p className="text-xs text-slate-400">
+          <div className="pt-4 border-t border-slate-100 text-center">
+            <p className="text-xs text-slate-500">
               Don't have an account?{' '}
-              <Link to="/register" className="text-blue-400 font-semibold hover:underline">
+              <Link to="/register" className="text-blue-600 font-bold hover:underline">
                 Create one now
               </Link>
             </p>

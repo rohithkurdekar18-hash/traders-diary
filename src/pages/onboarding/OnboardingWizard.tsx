@@ -110,37 +110,37 @@ export const OnboardingWizard: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen w-screen bg-gradient-to-br from-[#070d1c] via-[#0c1527] to-[#1f1107] relative overflow-x-hidden flex flex-col justify-between p-6 max-w-4xl mx-auto">
-      <div className="pointer-events-none fixed -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl z-0" />
-      <div className="pointer-events-none fixed -bottom-40 -right-40 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl z-0" />
+    <div className="min-h-[100dvh] w-full bg-gradient-to-br from-sky-100 via-blue-50 to-orange-100 relative overflow-x-hidden flex flex-col justify-between p-4 sm:p-6 max-w-4xl mx-auto">
+      <div className="pointer-events-none fixed -top-40 -left-40 w-96 h-96 bg-sky-300/40 rounded-full blur-3xl z-0" />
+      <div className="pointer-events-none fixed -bottom-40 -right-40 w-96 h-96 bg-orange-300/40 rounded-full blur-3xl z-0" />
       <div className="relative z-10 w-full flex flex-col justify-between min-h-full">
       {/* Top Header */}
-      <div className="py-6 border-b border-slate-800">
-        <h1 className="text-2xl font-bold text-white tracking-tight">TRADER'S DIARY ONBOARDING</h1>
-        <p className="text-xs text-slate-400 mt-1">
+      <div className="py-4 sm:py-6 border-b border-slate-200">
+        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">TRADER'S DIARY ONBOARDING</h1>
+        <p className="text-xs text-slate-600 mt-1">
           Customize your risk engine, trading accounts, and performance goals.
         </p>
 
         {/* Step Indicators */}
-        <div className="grid grid-cols-6 gap-2 mt-6">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-4 sm:mt-6">
           {stepsHeader.map((s) => {
             const isDone = s.num < step;
             const isCurrent = s.num === step;
             return (
               <div
                 key={s.num}
-                className={`flex flex-col items-center gap-1.5 p-2 rounded-xl text-center border transition-all ${
+                className={`flex flex-col items-center gap-1.5 p-2 rounded-xl text-center border transition-all bg-white/80 ${
                   isCurrent
-                    ? 'border-blue-500 bg-blue-500/10 text-blue-400'
+                    ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-sm'
                     : isDone
-                    ? 'border-emerald-600/40 bg-emerald-500/10 text-emerald-400'
-                    : 'border-slate-800 text-slate-500'
+                    ? 'border-emerald-500/40 bg-emerald-50 text-emerald-700'
+                    : 'border-slate-200 text-slate-400'
                 }`}
               >
-                <div className="flex items-center justify-center h-6 w-6 rounded-full bg-slate-900 border border-current text-xs font-bold">
+                <div className="flex items-center justify-center h-6 w-6 rounded-full bg-white border border-current text-xs font-bold">
                   {isDone ? <CheckCircle2 className="h-4 w-4" /> : s.num}
                 </div>
-                <span className="text-[11px] font-medium hidden sm:inline">{s.label}</span>
+                <span className="text-[11px] font-semibold hidden sm:inline">{s.label}</span>
               </div>
             );
           })}
@@ -151,8 +151,8 @@ export const OnboardingWizard: React.FC = () => {
       <div className="py-8 flex-1">
         {step === 1 && (
           <Card className="space-y-5">
-            <h2 className="text-lg font-semibold text-white">Step 1: Personal Information</h2>
-            <p className="text-xs text-slate-400">Configure your profile details and default base currency.</p>
+            <h2 className="text-lg font-bold text-slate-900">Step 1: Personal Information</h2>
+            <p className="text-xs text-slate-500">Configure your profile details and default base currency.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
                 label="Display Name / Alias"
@@ -203,8 +203,8 @@ export const OnboardingWizard: React.FC = () => {
 
         {step === 2 && (
           <Card className="space-y-5">
-            <h2 className="text-lg font-semibold text-white">Step 2: Trading Experience</h2>
-            <p className="text-xs text-slate-400">Select your active market experience level.</p>
+            <h2 className="text-lg font-bold text-slate-900">Step 2: Trading Experience</h2>
+            <p className="text-xs text-slate-500">Select your active market experience level.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 { id: 'beginner', title: 'Beginner', desc: '< 1 year trading, learning setups & risk principles' },
@@ -217,12 +217,12 @@ export const OnboardingWizard: React.FC = () => {
                   onClick={() => setExperienceLevel(tier.id as any)}
                   className={`p-4 rounded-xl border cursor-pointer transition-all ${
                     experienceLevel === tier.id
-                      ? 'border-blue-500 bg-blue-500/10 text-white'
-                      : 'border-slate-800 bg-slate-900/50 text-slate-300 hover:border-slate-700'
+                      ? 'border-blue-500 bg-blue-50 text-blue-900 shadow-sm'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
                   }`}
                 >
-                  <p className="font-semibold text-sm">{tier.title}</p>
-                  <p className="text-xs text-slate-400 mt-1">{tier.desc}</p>
+                  <p className="font-bold text-sm">{tier.title}</p>
+                  <p className="text-xs text-slate-500 mt-1">{tier.desc}</p>
                 </div>
               ))}
             </div>
@@ -231,8 +231,8 @@ export const OnboardingWizard: React.FC = () => {
 
         {step === 3 && (
           <Card className="space-y-5">
-            <h2 className="text-lg font-semibold text-white">Step 3: Markets Traded</h2>
-            <p className="text-xs text-slate-400">Select which asset classes you trade regularly.</p>
+            <h2 className="text-lg font-bold text-slate-900">Step 3: Markets Traded</h2>
+            <p className="text-xs text-slate-500">Select which asset classes you trade regularly.</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {[
                 { id: 'stocks', label: 'Equities / Stocks' },
@@ -248,10 +248,10 @@ export const OnboardingWizard: React.FC = () => {
                     key={m.id}
                     type="button"
                     onClick={() => toggleMarket(m.id as MarketType)}
-                    className={`p-3.5 rounded-xl border text-left text-xs font-semibold transition-all ${
+                    className={`p-3.5 rounded-xl border text-left text-xs font-bold transition-all ${
                       isSelected
-                        ? 'border-blue-500 bg-blue-600/20 text-blue-300'
-                        : 'border-slate-800 bg-slate-900/50 text-slate-400 hover:border-slate-700'
+                        ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-sm'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'
                     }`}
                   >
                     {m.label}
@@ -264,8 +264,8 @@ export const OnboardingWizard: React.FC = () => {
 
         {step === 4 && (
           <Card className="space-y-5">
-            <h2 className="text-lg font-semibold text-white">Step 4: Primary Trading Account</h2>
-            <p className="text-xs text-slate-400">Add your first broker or trading account details.</p>
+            <h2 className="text-lg font-bold text-slate-900">Step 4: Primary Trading Account</h2>
+            <p className="text-xs text-slate-500">Add your first broker or trading account details.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
                 label="Account Name"
@@ -303,8 +303,8 @@ export const OnboardingWizard: React.FC = () => {
 
         {step === 5 && (
           <Card className="space-y-5">
-            <h2 className="text-lg font-semibold text-white">Step 5: Risk Parameters & Hard Stops</h2>
-            <p className="text-xs text-slate-400">
+            <h2 className="text-lg font-bold text-slate-900">Step 5: Risk Parameters & Hard Stops</h2>
+            <p className="text-xs text-slate-500">
               The risk engine will warn you whenever a planned trade breaches these rules.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -348,8 +348,8 @@ export const OnboardingWizard: React.FC = () => {
 
         {step === 6 && (
           <Card className="space-y-5">
-            <h2 className="text-lg font-semibold text-white">Step 6: Performance & Discipline Goals</h2>
-            <p className="text-xs text-slate-400">Select what you aim to achieve with Trader's Diary.</p>
+            <h2 className="text-lg font-bold text-slate-900">Step 6: Performance & Discipline Goals</h2>
+            <p className="text-xs text-slate-500">Select what you aim to achieve with Trader's Diary.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 'Improve discipline & avoid revenge trades',
@@ -365,14 +365,14 @@ export const OnboardingWizard: React.FC = () => {
                     key={g}
                     type="button"
                     onClick={() => toggleGoal(g)}
-                    className={`p-4 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition-all ${
+                    className={`p-4 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition-all ${
                       isSelected
-                        ? 'border-blue-500 bg-blue-600/20 text-white'
-                        : 'border-slate-800 bg-slate-900/50 text-slate-400 hover:border-slate-700'
+                        ? 'border-blue-500 bg-blue-50 text-blue-800 shadow-sm'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'
                     }`}
                   >
                     <span>{g}</span>
-                    {isSelected && <CheckCircle2 className="h-4 w-4 text-blue-400" />}
+                    {isSelected && <CheckCircle2 className="h-4 w-4 text-blue-600" />}
                   </button>
                 );
               })}
@@ -382,7 +382,7 @@ export const OnboardingWizard: React.FC = () => {
       </div>
 
       {/* Navigation Buttons */}
-      <div className="flex items-center justify-between pt-6 border-t border-slate-800">
+      <div className="flex items-center justify-between pt-6 border-t border-slate-200">
         <Button
           variant="outline"
           disabled={step === 1}

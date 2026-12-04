@@ -72,10 +72,10 @@ export const RiskManagementPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
           Risk Management & Sizing Desk
         </h1>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-600">
           Enforce mathematical discipline, capital protection limits, and exact unit sizing
         </p>
       </div>
@@ -83,19 +83,19 @@ export const RiskManagementPage: React.FC = () => {
       {/* Top Risk Exposure Banners */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Daily Loss Limit Gauge */}
-        <Card className="p-4 border-slate-800 bg-slate-900/90 space-y-2">
+        <Card className="p-4 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-400">DAILY LOSS CEILING</span>
+            <span className="text-[11px] font-bold text-slate-500">DAILY LOSS CEILING</span>
             <Badge variant={todayLosses > maxDailyLoss ? 'loss' : 'info'} size="sm">
               {todayLosses > maxDailyLoss ? 'LIMIT BREACHED' : 'SAFE'}
             </Badge>
           </div>
           <div className="flex items-baseline justify-between">
-            <span className="text-xl font-bold font-mono text-white">
+            <span className="text-xl font-bold font-mono text-slate-900">
               {formatCurrency(todayLosses)} / {formatCurrency(maxDailyLoss)}
             </span>
           </div>
-          <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
             <div
               className={`h-full transition-all ${todayLosses > maxDailyLoss ? 'bg-loss' : 'bg-primary'}`}
               style={{ width: `${Math.min(100, (todayLosses / maxDailyLoss) * 100)}%` }}
@@ -104,18 +104,18 @@ export const RiskManagementPage: React.FC = () => {
         </Card>
 
         {/* Open Position Risk Exposure */}
-        <Card className="p-4 border-slate-800 bg-slate-900/90 space-y-2">
+        <Card className="p-4 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-400">ACTIVE OPEN RISK</span>
+            <span className="text-[11px] font-bold text-slate-500">ACTIVE OPEN RISK</span>
             <Badge variant="warning" size="sm">
               {openTrades.length} Active Positions
             </Badge>
           </div>
           <div className="flex items-baseline justify-between">
-            <span className="text-xl font-bold font-mono text-amber-400">
+            <span className="text-xl font-bold font-mono text-orange-600">
               {formatCurrency(totalOpenRisk)}
             </span>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-slate-500">
               {formatPercent((totalOpenRisk / currentBalance) * 100)} Equity
             </span>
           </div>
@@ -123,15 +123,15 @@ export const RiskManagementPage: React.FC = () => {
         </Card>
 
         {/* Max Allowed Risk Per Trade */}
-        <Card className="p-4 border-slate-800 bg-slate-900/90 space-y-2">
+        <Card className="p-4 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-slate-400">1R ALLOWANCE / TRADE</span>
+            <span className="text-[11px] font-bold text-slate-500">1R ALLOWANCE / TRADE</span>
             <Badge variant="profit" size="sm">
               {calcRiskPct}% Max Risk
             </Badge>
           </div>
           <div className="flex items-baseline justify-between">
-            <span className="text-xl font-bold font-mono text-emerald-400">
+            <span className="text-xl font-bold font-mono text-emerald-600">
               {formatCurrency((currentBalance * calcRiskPct) / 100)}
             </span>
           </div>
@@ -142,12 +142,12 @@ export const RiskManagementPage: React.FC = () => {
       {/* Main Row: Sizing Calculator & Hard Stop Controls */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Interactive Sizing Calculator (2 cols) */}
-        <Card className="lg:col-span-2 p-5 border-slate-800 bg-slate-900/90 space-y-5">
+        <Card className="lg:col-span-2 p-5 space-y-5">
           <CardHeader className="pb-2 border-b-0 mb-1">
             <CardTitle>
-              <Calculator className="h-5 w-5 text-blue-400" /> Professional Position Sizing Calculator
+              <Calculator className="h-5 w-5 text-blue-600" /> Professional Position Sizing Calculator
             </CardTitle>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               Computes maximum allowable contract/share sizing so that stop loss hit equals exact 1R dollar risk.
             </p>
           </CardHeader>
@@ -190,37 +190,37 @@ export const RiskManagementPage: React.FC = () => {
           </div>
 
           {/* Calculator Output Display Box */}
-          <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-4">
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase">MAX RISK ($)</span>
-                <p className="text-lg font-bold font-mono text-loss mt-1">
+                <span className="text-[10px] font-bold text-slate-500 uppercase">MAX RISK ($)</span>
+                <p className="text-lg font-bold font-mono text-red-600 mt-1">
                   {formatCurrency(sizingResult.riskAmount)}
                 </p>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase">RISK PER UNIT</span>
-                <p className="text-lg font-bold font-mono text-slate-200 mt-1">
+                <span className="text-[10px] font-bold text-slate-500 uppercase">RISK PER UNIT</span>
+                <p className="text-lg font-bold font-mono text-slate-900 mt-1">
                   {formatCurrency(sizingResult.riskPerUnit)}
                 </p>
               </div>
-              <div className="bg-blue-600/10 p-2 rounded-xl border border-blue-500/30">
-                <span className="text-[10px] font-bold text-blue-400 uppercase">CALCULATED UNITS</span>
-                <p className="text-xl font-extrabold font-mono text-white mt-0.5">
+              <div className="bg-blue-50 p-2 rounded-xl border border-blue-200">
+                <span className="text-[10px] font-bold text-blue-700 uppercase">CALCULATED UNITS</span>
+                <p className="text-xl font-extrabold font-mono text-slate-900 mt-0.5">
                   {sizingResult.positionSize.toLocaleString()}
                 </p>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase">TOTAL NOTIONAL</span>
-                <p className="text-lg font-bold font-mono text-slate-200 mt-1">
+                <span className="text-[10px] font-bold text-slate-500 uppercase">TOTAL NOTIONAL</span>
+                <p className="text-lg font-bold font-mono text-slate-900 mt-1">
                   {formatCurrency(sizingResult.totalInvestment)}
                 </p>
               </div>
             </div>
 
             {sizingResult.warning && (
-              <div className="p-3 rounded-xl bg-amber-950/60 border border-amber-800 text-xs text-amber-300 flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+              <div className="p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs text-orange-800 flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-orange-600" />
                 <span>{sizingResult.warning}</span>
               </div>
             )}
@@ -228,12 +228,12 @@ export const RiskManagementPage: React.FC = () => {
         </Card>
 
         {/* Hard Limits Setting Card (1 col) */}
-        <Card className="p-5 border-slate-800 bg-slate-900/90 space-y-4">
+        <Card className="p-5 space-y-4">
           <CardHeader className="pb-2 border-b-0 mb-1">
             <CardTitle>
-              <Lock className="h-4 w-4 text-emerald-400" /> Hard Risk Limits
+              <Lock className="h-4 w-4 text-emerald-600" /> Hard Risk Limits
             </CardTitle>
-            <p className="text-xs text-slate-400">Account parameters enforced across trade logs</p>
+            <p className="text-xs text-slate-500">Account parameters enforced across trade logs</p>
           </CardHeader>
 
           <div className="space-y-3">

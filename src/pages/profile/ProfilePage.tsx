@@ -32,23 +32,23 @@ export const ProfilePage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
           Trader Profile
         </h1>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-600">
           Personal identification, experience accreditation, and account profile
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Profile Card Summary */}
-        <Card className="p-5 border-slate-800 bg-slate-900/90 text-center space-y-4">
-          <div className="h-20 w-20 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white font-extrabold text-2xl flex items-center justify-center mx-auto shadow-xl shadow-blue-500/20">
+        <Card className="p-5 text-center space-y-4">
+          <div className="h-20 w-20 rounded-2xl bg-gradient-to-tr from-blue-600 via-sky-500 to-orange-500 text-white font-extrabold text-2xl flex items-center justify-center mx-auto shadow-lg shadow-blue-500/20">
             {displayName.charAt(0).toUpperCase() || 'T'}
           </div>
           <div>
-            <h3 className="text-lg font-bold text-white">{displayName || 'Trader'}</h3>
-            <p className="text-xs text-slate-400 mt-0.5">{user?.email}</p>
+            <h3 className="text-lg font-bold text-slate-900">{displayName || 'Trader'}</h3>
+            <p className="text-xs text-slate-500 mt-0.5">{user?.email}</p>
           </div>
           <div className="flex justify-center gap-2">
             <Badge variant="profit" size="md" className="capitalize">
@@ -58,13 +58,13 @@ export const ProfilePage: React.FC = () => {
               Pro Member
             </Badge>
           </div>
-          <p className="text-xs text-slate-400 italic leading-relaxed pt-2 border-t border-slate-800">
+          <p className="text-xs text-slate-600 italic leading-relaxed pt-2 border-t border-slate-100">
             "{bio}"
           </p>
         </Card>
 
         {/* Edit Profile Form */}
-        <Card className="lg:col-span-2 p-5 border-slate-800 bg-slate-900/90 space-y-5">
+        <Card className="lg:col-span-2 p-5 space-y-5">
           <CardHeader className="pb-2 border-b-0 mb-1">
             <CardTitle>Profile Details</CardTitle>
           </CardHeader>
@@ -100,18 +100,18 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-300">Trader Bio / Focus</label>
+              <label className="text-xs font-semibold text-slate-700">Trader Bio / Focus</label>
               <textarea
                 rows={3}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-2.5 text-xs text-slate-100"
+                className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs text-slate-900"
               />
             </div>
 
             <div className="flex items-center justify-between pt-2">
               {savedSuccess ? (
-                <span className="text-xs text-emerald-400 flex items-center gap-1 font-semibold">
+                <span className="text-xs text-emerald-600 flex items-center gap-1 font-semibold">
                   <CheckCircle2 className="h-4 w-4" /> Profile updated successfully!
                 </span>
               ) : <div />}

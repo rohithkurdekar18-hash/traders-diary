@@ -1,15 +1,15 @@
 import { create } from 'zustand';
 import { PortfolioHolding } from '../types/database.types';
 import { calculateHoldingMetrics } from '../lib/calculations/financialEngine';
+import { scheduleExcelSync, STORAGE_KEYS } from '../lib/excelDb';
 
 interface PortfolioState {
   holdings: PortfolioHolding[];
+  reloadFromStorage: () => void;
   addHolding: (data: Omit<PortfolioHolding, 'id' | 'user_id' | 'invested_amount' | 'current_valuation' | 'unrealized_pnl' | 'created_at' | 'updated_at'>) => void;
   updateHoldingPrice: (id: string, newPrice: number) => void;
   deleteHolding: (id: string) => void;
 }
-
-const LOCAL_STORAGE_HOLDINGS = 'traders_diary_holdings';
 
 const SEED_HOLDINGS: PortfolioHolding[] = [
   {
@@ -57,10 +57,16 @@ const SEED_HOLDINGS: PortfolioHolding[] = [
 ];
 
 export const usePortfolioStore = create<PortfolioState>((set, get) => {
-  const saved = localStorage.getItem(LOCAL_STORAGE_HOLDINGS);
+  const saved = localStorage.getItem(STORAGE_KEYS.HOLDINGS);
+  if (!saved) localStorage.setItem(STORAGE_KEYS.HOLDINGS, JSON.stringify(SEED_HOLDINGS));
 
   return {
     holdings: saved ? JSON.parse(saved) : SEED_HOLDINGS,
+
+    reloadFromStorage: () => {
+      const s = localStorage.getItem(STORAGE_KEYS.HOLDINGS);
+      set({ holdings: s ? JSON.parse(s) : SEED_HOLDINGS });
+    },
 
     addHolding: (data) => {
       const metrics = calculateHoldingMetrics(data.quantity, data.average_buy_price, data.current_price, data.total_dividends);
@@ -75,8 +81,9 @@ export const usePortfolioStore = create<PortfolioState>((set, get) => {
         updated_at: new Date().toISOString(),
       };
       const updated = [...get().holdings, newHolding];
-      localStorage.setItem(LOCAL_STORAGE_HOLDINGS, JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEYS.HOLDINGS, JSON.stringify(updated));
       set({ holdings: updated });
+      scheduleExcelSync();
     },
 
     updateHoldingPrice: (id, newPrice) => {
@@ -92,14 +99,16 @@ export const usePortfolioStore = create<PortfolioState>((set, get) => {
           updated_at: new Date().toISOString(),
         };
       });
-      localStorage.setItem(LOCAL_STORAGE_HOLDINGS, JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEYS.HOLDINGS, JSON.stringify(updated));
       set({ holdings: updated });
+      scheduleExcelSync();
     },
 
     deleteHolding: (id) => {
       const updated = get().holdings.filter((h) => h.id !== id);
-      localStorage.setItem(LOCAL_STORAGE_HOLDINGS, JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEYS.HOLDINGS, JSON.stringify(updated));
       set({ holdings: updated });
+      scheduleExcelSync();
     },
   };
 });

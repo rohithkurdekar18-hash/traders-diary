@@ -78,10 +78,10 @@ export const AnalyticsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
             Performance Analytics
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Statistical breakdown of your trading expectancy, edge, and behavioral tendencies
           </p>
         </div>
@@ -89,7 +89,7 @@ export const AnalyticsPage: React.FC = () => {
         <Select
           value={filters.dateRange}
           onChange={(e) => setFilters({ dateRange: e.target.value as any })}
-          className="w-40 text-xs h-9 bg-slate-900 border-slate-700"
+          className="w-40 text-xs h-9"
         >
           <option value="all">All Historical Data</option>
           <option value="this_month">This Month</option>
@@ -100,17 +100,17 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* Advanced Statistical KPI Matrix */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
-          <span className="text-[11px] font-semibold text-slate-400">TRADING EXPECTANCY</span>
-          <p className="text-xl font-bold font-mono text-emerald-400 tracking-tight">
+        <Card className="p-4 space-y-1.5">
+          <span className="text-[11px] font-bold text-slate-500">TRADING EXPECTANCY</span>
+          <p className="text-xl font-bold font-mono text-emerald-600 tracking-tight">
             {formatCurrency(kpis.expectancy)}
           </p>
           <p className="text-[10px] text-slate-500">Average net profit per execution</p>
         </Card>
 
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
-          <span className="text-[11px] font-semibold text-slate-400">WIN / LOSS RATIO</span>
-          <p className="text-xl font-bold font-mono text-white tracking-tight">
+        <Card className="p-4 space-y-1.5">
+          <span className="text-[11px] font-bold text-slate-500">WIN / LOSS RATIO</span>
+          <p className="text-xl font-bold font-mono text-slate-900 tracking-tight">
             {kpis.winLossRatio.toFixed(2)} : 1
           </p>
           <p className="text-[10px] text-slate-500">
@@ -118,17 +118,17 @@ export const AnalyticsPage: React.FC = () => {
           </p>
         </Card>
 
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
-          <span className="text-[11px] font-semibold text-slate-400">RECOVERY FACTOR</span>
-          <p className="text-xl font-bold font-mono text-blue-400 tracking-tight">
+        <Card className="p-4 space-y-1.5">
+          <span className="text-[11px] font-bold text-slate-500">RECOVERY FACTOR</span>
+          <p className="text-xl font-bold font-mono text-blue-600 tracking-tight">
             {kpis.recoveryFactor.toFixed(2)}
           </p>
           <p className="text-[10px] text-slate-500">Net profit relative to max drawdown</p>
         </Card>
 
-        <Card className="p-4 space-y-1.5 border-slate-800 bg-slate-900/90">
-          <span className="text-[11px] font-semibold text-slate-400">MAX WIN STREAK</span>
-          <p className="text-xl font-bold font-mono text-amber-400 tracking-tight">
+        <Card className="p-4 space-y-1.5">
+          <span className="text-[11px] font-bold text-slate-500">MAX WIN STREAK</span>
+          <p className="text-xl font-bold font-mono text-orange-600 tracking-tight">
             {kpis.consecutiveWinsMax} In a Row
           </p>
           <p className="text-[10px] text-slate-500">Max loss streak: {kpis.consecutiveLossesMax}</p>
@@ -138,15 +138,15 @@ export const AnalyticsPage: React.FC = () => {
       {/* Charts Row: Day of Week & Market Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Day of Week Performance */}
-        <Card className="p-5 border-slate-800 bg-slate-900/90">
+        <Card className="p-5">
           <CardHeader className="pb-2 border-b-0 mb-1">
             <CardTitle>Performance by Day of Week</CardTitle>
-            <p className="text-xs text-slate-400">Identifies your best and worst execution days</p>
+            <p className="text-xs text-slate-500">Identifies your best and worst execution days</p>
           </CardHeader>
           <div className="h-60 w-full pt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dayOfWeekData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis dataKey="day" stroke="#64748B" fontSize={11} tickLine={false} />
                 <YAxis
                   stroke="#64748B"
@@ -156,8 +156,8 @@ export const AnalyticsPage: React.FC = () => {
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0F172A',
-                    borderColor: '#334155',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#E2E8F0',
                     borderRadius: '0.5rem',
                     fontSize: '12px',
                   }}
@@ -174,15 +174,15 @@ export const AnalyticsPage: React.FC = () => {
         </Card>
 
         {/* Market Class Breakdown */}
-        <Card className="p-5 border-slate-800 bg-slate-900/90">
+        <Card className="p-5">
           <CardHeader className="pb-2 border-b-0 mb-1">
             <CardTitle>Asset Class & Market Comparison</CardTitle>
-            <p className="text-xs text-slate-400">Net profitability across different market products</p>
+            <p className="text-xs text-slate-500">Net profitability across different market products</p>
           </CardHeader>
           <div className="h-60 w-full pt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={marketData} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.3} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis
                   type="number"
                   stroke="#64748B"
@@ -193,8 +193,8 @@ export const AnalyticsPage: React.FC = () => {
                 <YAxis dataKey="market" type="category" stroke="#64748B" fontSize={11} tickLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0F172A',
-                    borderColor: '#334155',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#E2E8F0',
                     borderRadius: '0.5rem',
                     fontSize: '12px',
                   }}
@@ -212,48 +212,48 @@ export const AnalyticsPage: React.FC = () => {
       </div>
 
       {/* Long vs Short Comparison */}
-      <Card className="p-5 border-slate-800 bg-slate-900/90">
+      <Card className="p-5">
         <CardHeader className="pb-2 border-b-0 mb-2">
           <CardTitle>Directional Performance (Long vs Short)</CardTitle>
-          <p className="text-xs text-slate-400">Audit your bullish versus bearish edge</p>
+          <p className="text-xs text-slate-500">Audit your bullish versus bearish edge</p>
         </CardHeader>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
           {/* Longs */}
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-3">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="profit" size="md">
                 LONG TRADES
               </Badge>
-              <span className="font-mono text-xs text-slate-400">{longTrades.length} Trades</span>
+              <span className="font-mono text-xs text-slate-500">{longTrades.length} Trades</span>
             </div>
             <div className="flex items-baseline justify-between">
-              <span className="text-xl font-bold font-mono text-profit">
+              <span className="text-xl font-bold font-mono text-emerald-600">
                 {formatCurrency(longPnl)}
               </span>
-              <span className="text-xs font-mono text-slate-300">
+              <span className="text-xs font-mono text-slate-700 font-semibold">
                 Win Rate: {longTrades.length > 0 ? ((longWins / longTrades.length) * 100).toFixed(1) : 0}%
               </span>
             </div>
           </div>
 
           {/* Shorts */}
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-3">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="loss" size="md">
                 SHORT TRADES
               </Badge>
-              <span className="font-mono text-xs text-slate-400">{shortTrades.length} Trades</span>
+              <span className="font-mono text-xs text-slate-500">{shortTrades.length} Trades</span>
             </div>
             <div className="flex items-baseline justify-between">
               <span
                 className={`text-xl font-bold font-mono ${
-                  shortPnl >= 0 ? 'text-profit' : 'text-loss'
+                  shortPnl >= 0 ? 'text-emerald-600' : 'text-red-600'
                 }`}
               >
                 {formatCurrency(shortPnl)}
               </span>
-              <span className="text-xs font-mono text-slate-300">
+              <span className="text-xs font-mono text-slate-700 font-semibold">
                 Win Rate: {shortTrades.length > 0 ? ((shortWins / shortTrades.length) * 100).toFixed(1) : 0}%
               </span>
             </div>
